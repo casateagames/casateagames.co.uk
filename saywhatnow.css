@@ -1131,3 +1131,229 @@
     height: 50px;
   }
 }
+
+/* ==========================================================
+   SHOWCASE HERO (big headline, fanned cards, stat tiles)
+   Shared by the Say What Now?! and InSheepnia pages.
+   ========================================================== */
+
+.showcase-hero {
+  padding: 3rem 2rem 3.5rem;
+}
+
+.showcase-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.showcase-hero .breadcrumb {
+  margin-bottom: 1.25rem;
+}
+
+.hero-game {
+  display: block;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.showcase-hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 1000;
+  line-height: 1.02;
+  margin: 0;
+}
+
+.showcase-hero h1 .line {
+  display: block;
+}
+
+.showcase-lead {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 34rem;
+  margin: 1.25rem 0 0;
+}
+
+.showcase-hero .game-cta {
+  margin-top: 1.75rem;
+}
+
+.showcase-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 36rem;
+  margin-top: 2.25rem;
+}
+
+.showcase-stats div {
+  border-radius: 16px;
+  padding: 0.85rem 0.5rem;
+  text-align: center;
+}
+
+.showcase-stats strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 1000;
+  line-height: 1.1;
+}
+
+.showcase-stats span {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* Fanned cards */
+.showcase-visual {
+  min-width: 0;
+}
+
+.card-fan {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 11 / 10; /* grows and shrinks with the cards, so they never spill out */
+  margin: 0 auto;
+  animation: fan-float 6s ease-in-out infinite;
+}
+
+.card-fan img {
+  position: absolute;
+  width: 46%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.card-fan img:nth-child(1) { left: 0; top: 17%; transform: rotate(-24deg); }
+.card-fan img:nth-child(2) { left: 13%; top: 7%; transform: rotate(-12deg); }
+.card-fan img:nth-child(3) { left: 27%; top: 3%; transform: rotate(0deg); }
+.card-fan img:nth-child(4) { left: 41%; top: 7%; transform: rotate(12deg); }
+.card-fan img:nth-child(5) { left: 54%; top: 17%; transform: rotate(24deg); }
+
+.card-fan:hover img:nth-child(1) { transform: rotate(-30deg) translateX(-10px); }
+.card-fan:hover img:nth-child(5) { transform: rotate(30deg) translateX(10px); }
+
+@keyframes fan-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media (max-width: 860px) {
+  .showcase-inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Phones: headline first, cards underneath */
+  .card-fan {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .showcase-hero {
+    padding: 2rem 1.25rem 2.5rem;
+  }
+
+  .showcase-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-fan {
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-fan { animation: none; }
+  .card-fan img { transition: none; }
+}
+
+/* Say What Now?! colours for the hero */
+.swn-hero {
+  --swn-ink: #2a1745;
+  --swn-yellow: #ffc531;
+  --swn-purple: #7a22b8;
+  background: radial-gradient(circle at 85% 20%, rgba(255, 197, 49, 0.35) 0, transparent 50%),
+    radial-gradient(circle at 10% 90%, rgba(122, 34, 184, 0.1) 0, transparent 45%),
+    #fff6df;
+  color: var(--swn-ink);
+  border-top: 8px solid transparent;
+  border-image: linear-gradient(90deg, #e2402b, #ff9f1c, #ffc531, #1f9d5b, #2b8bd9, #7a22b8) 1;
+}
+
+.swn-hero .breadcrumb a {
+  color: var(--swn-ink);
+}
+
+.swn-hero .hero-game {
+  color: var(--swn-purple);
+}
+
+.swn-hero h1 {
+  color: var(--swn-ink);
+}
+
+.swn-hero h1 .accent {
+  color: var(--coral);
+}
+
+.swn-hero .showcase-lead {
+  color: #4a3466;
+}
+
+.swn-hero .btn-primary {
+  background: var(--swn-yellow);
+  color: var(--swn-ink);
+  box-shadow: 0 4px 0 var(--swn-ink);
+}
+
+.swn-hero .btn-secondary {
+  background: transparent;
+  border-color: var(--swn-ink);
+}
+
+.swn-hero .showcase-stats div {
+  background: #fff;
+  border: 2px solid var(--swn-ink);
+}
+
+.swn-hero .showcase-stats span {
+  color: #4a3466;
+}
+
+/* Four cards spelling out the Keith example */
+.swn-hero .card-fan img { width: 42%; }
+.swn-hero .card-fan img:nth-child(1) { left: 0; top: 10%; transform: rotate(-14deg); }
+.swn-hero .card-fan img:nth-child(2) { left: 21%; top: 2%; transform: rotate(-3deg); }
+.swn-hero .card-fan img:nth-child(3) { left: 40%; top: 9%; transform: rotate(8deg); }
+.swn-hero .card-fan img:nth-child(4) { left: 58%; top: 19%; transform: rotate(18deg); }
+.swn-hero .card-fan:hover img:nth-child(1) { transform: rotate(-16deg) translateX(-8px); }
+.swn-hero .card-fan:hover img:nth-child(4) { transform: rotate(22deg) translateX(8px); }
+.swn-hero .card-fan img { box-shadow: 0 16px 34px rgba(42, 23, 69, 0.35); }
+
+.keith {
+  max-width: 420px;
+  margin: 1.5rem auto 0;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.5;
+  background: #fff;
+  border: 2px solid #2a1745;
+  border-radius: 18px;
+  padding: 0.85rem 1.1rem;
+}
+
+.keith strong {
+  color: var(--coral);
+}

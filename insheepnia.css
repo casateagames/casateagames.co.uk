@@ -433,3 +433,112 @@
 .insheepnia .testimonial {
   color: var(--ink);
 }
+
+/* InSheepnia colours for the hero */
+.insheepnia .showcase-hero {
+  background: radial-gradient(circle at 80% 10%, rgba(43, 47, 99, 0.9) 0, transparent 55%);
+}
+
+.insheepnia .hero-game {
+  color: var(--sky-cyan);
+}
+
+.insheepnia .showcase-hero h1 {
+  color: #fff;
+}
+
+.insheepnia .showcase-hero h1 .accent {
+  color: var(--star);
+}
+
+.insheepnia .showcase-lead {
+  color: var(--moon);
+}
+
+.insheepnia .showcase-stats div {
+  background: var(--night-deep);
+}
+
+.insheepnia .showcase-stats strong {
+  color: #fff;
+}
+
+.insheepnia .showcase-stats span {
+  color: #b9c3e6;
+}
+
+
+/* ==========================================================
+   CARD GUIDE: cards straight on the night sky
+   (replaces the white boxes; the rule text stays)
+   ========================================================== */
+
+.insheepnia .whats-in-box .box-grid {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 2.25rem 1.5rem;
+}
+
+.insheepnia .box-item,
+.insheepnia .box-item-core {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  color: var(--moon);
+  text-align: center;
+}
+
+.insheepnia .box-item:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.insheepnia .box-card-image {
+  width: 150px;
+  height: auto;
+  margin: 0 auto 1rem;
+  transform: none;
+  filter: none;
+}
+
+.insheepnia .box-card-image img {
+  display: block;
+  height: auto;
+  aspect-ratio: 63 / 88;
+  border-radius: 10px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s ease;
+}
+
+.insheepnia .box-item:hover .box-card-image {
+  transform: none;
+  filter: none;
+}
+
+.insheepnia .box-item:hover .box-card-image img {
+  transform: translateY(-8px) rotate(-2deg);
+}
+
+.insheepnia .box-item h3 {
+  color: #fff;
+}
+
+.insheepnia .box-item .card-rule {
+  color: var(--moon);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.insheepnia .box-item .card-note {
+  color: #b9c3e6;
+  opacity: 1;
+}
+
+.insheepnia .box-item .card-note a {
+  color: var(--sky-cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insheepnia .box-card-image img { transition: none; }
+}

@@ -34,6 +34,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home-games.css" />
     <!-- Sections only start hidden (for the scroll-in effect) when JS is running -->
     <script>
       document.documentElement.classList.add("js");
@@ -177,48 +178,78 @@
           <h2>Our Games</h2>
           <p>No massive catalog. Just games we'd actually want to play.</p>
         </div>
-        <div class="games-grid">
-          <div class="game-card featured">
-            <img
-              src="assets/games/saywhatnowmain.webp"
-              alt="Say What Now?!"
-              class="game-image"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="game-content">
-              <a class="game-status status-live" href="shop.html"
-                >Available now</a
-              >
-              <h3 class="game-title">
-                Say What Now?!<span class="tm">&reg;</span>
-              </h3>
+
+        <div class="game-rows">
+          <!-- Say What Now?! -->
+          <article class="game-row swn-row" aria-labelledby="swn-title">
+            <div class="game-row-text">
+              <a class="row-pill" href="shop.html">Available now</a>
+              <h3 id="swn-title">Say What Now?!<span class="tm">&reg;</span></h3>
               <div class="game-meta">
                 <span class="meta-item">3-6 players</span>
                 <span class="meta-item">30-45 mins</span>
+                <span class="meta-item">Ages 12+</span>
                 <span class="meta-item">£20, UK delivery included</span>
               </div>
               <p class="game-desc">
                 A word-party game where pronunciation beats spelling. Confidence
                 is your secret weapon, and wild comebacks are expected.
               </p>
-              <div class="game-links">
-                <a href="shop.html" class="game-link">Buy it now →</a>
-                <a href="say-what-now.html" class="game-link">How to play →</a>
+              <div class="game-row-buttons">
+                <a href="shop.html" class="btn btn-primary">Buy it now</a>
+                <a href="say-what-now.html" class="btn btn-secondary">How to play</a>
               </div>
             </div>
-          </div>
-          <div class="game-card">
-            <img
-              src="assets/games/insheepnia-main.webp"
-              alt="InSheepnia"
-              class="game-image"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="game-content">
-              <span class="game-status status-brewing">Coming soon</span>
-              <h3 class="game-title">InSheepnia</h3>
+            <div class="game-row-box">
+              <img
+                src="assets/games/say-what-now-box-front.webp"
+                alt="The Say What Now?! box"
+                width="800"
+                height="494"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <!-- Try a round. home-games.js deals the cards; without JS the panel stays hidden. -->
+            <div class="game-row-extra swn-demo" id="swnDemo" hidden>
+              <div class="swn-demo-head">
+                <div>
+                  <h4>Try a round</h4>
+                  <p>Tap cards to build a word that fits the round card, then say it out loud.</p>
+                </div>
+                <button type="button" class="btn btn-small btn-deal" id="swnDeal">Deal a new round</button>
+              </div>
+              <div class="swn-demo-table">
+                <img class="swn-round" id="swnRound" src="assets/say-what-now/cards/back-round.webp" alt="" width="320" height="446" />
+                <div class="swn-piles">
+                  <span class="swn-label">Vowels on the table</span>
+                  <div class="swn-cards" id="swnVowels"></div>
+                  <span class="swn-label">Your consonants</span>
+                  <div class="swn-cards" id="swnHand"></div>
+                </div>
+              </div>
+              <div class="swn-word">
+                <p class="swn-word-text" aria-live="polite">
+                  <span id="swnWord">Tap cards to build a word</span><span class="swn-word-score" id="swnScore"></span>
+                </p>
+                <div class="swn-actions">
+                  <button type="button" class="btn btn-small btn-lock" id="swnLock" disabled>Lock it in</button>
+                  <button type="button" class="btn btn-small btn-clear" id="swnClear" disabled>Clear</button>
+                </div>
+              </div>
+              <p class="swn-locked" id="swnLocked" role="status" hidden>
+                Now say it out loud. If anyone shouts
+                <strong>&ldquo;Say What Now?!&rdquo;</strong>, you have to defend it.
+              </p>
+            </div>
+          </article>
+
+          <!-- InSheepnia -->
+          <article class="game-row sheep-row" aria-labelledby="sheep-title">
+            <div class="game-row-text">
+              <span class="row-pill">Coming soon</span>
+              <h3 id="sheep-title">In<span>Sheep</span>nia</h3>
               <div class="game-meta">
                 <span class="meta-item">2-8 players</span>
                 <span class="meta-item">10-15 mins</span>
@@ -228,30 +259,69 @@
                 It's 3am and you're wide awake. Count your sheep, steal theirs,
                 and hit your secret number exactly to fall asleep first.
               </p>
-              <div class="game-links">
-                <a href="insheepnia.html" class="game-link">How to play →</a>
-                <a href="#join" class="game-link">Hear when it's out →</a>
+              <div class="game-row-buttons">
+                <a href="#join" class="btn btn-primary">Hear when it's out</a>
+                <a href="insheepnia.html" class="btn btn-secondary">How to play</a>
               </div>
             </div>
-          </div>
-          <div class="game-card">
+            <div class="game-row-box">
+              <img
+                src="assets/games/insheepnia-box.webp"
+                alt="The InSheepnia box: a sheep peeking over a full moon above a row of sleeping sheep"
+                width="738"
+                height="992"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <!-- Pick a card. home-games.js flips a random power card; without JS the panel stays hidden. -->
+            <div class="game-row-extra sheep-pick" id="sheepPick" hidden>
+              <div class="sheep-pick-card">
+                <img src="assets/insheepnia/cards/card-back.webp" alt="" width="460" height="641" aria-hidden="true" class="sheep-pick-back" />
+                <img src="assets/insheepnia/cards/card-back.webp" alt="A face-down InSheepnia card" width="460" height="641" id="sheepPickImg" class="sheep-pick-front" />
+              </div>
+              <div class="sheep-pick-text">
+                <h4>Pick a card, any card</h4>
+                <p class="sheep-quote" id="sheepPickQuote" aria-live="polite">Go on. Nobody's looking.</p>
+                <p class="sheep-does" id="sheepPickDoes"></p>
+                <button type="button" class="btn btn-primary btn-small" id="sheepPickBtn">Pick a card</button>
+                <p class="sheep-nudge" id="sheepPickNudge" hidden>
+                  Now imagine doing that to your friends.
+                  <a href="insheepnia.html#cards">See every card →</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="game-row-extra sheep-counter">
+              <span class="sheep-count" id="sheepCount" aria-hidden="true">1&hellip;</span>
+              <div class="sheep-field" aria-hidden="true">
+                <div class="sheep-grass"></div>
+                <svg class="sheep-fence" viewBox="0 0 84 80"><g stroke="#6b4a2e" stroke-width="7" stroke-linecap="round"><path d="M14 78V14"/><path d="M70 78V14"/><path d="M6 30H78"/><path d="M6 56H78"/></g></svg>
+                <svg class="sheep-jumper" viewBox="0 0 96 80"><g fill="#fff"><circle cx="30" cy="38" r="16"/><circle cx="48" cy="30" r="17"/><circle cx="64" cy="38" r="15"/><circle cx="40" cy="50" r="15"/><circle cx="58" cy="50" r="14"/></g><g stroke="#2b2b3a" stroke-width="5" stroke-linecap="round"><path d="M34 62v14"/><path d="M44 63v13"/><path d="M56 63v13"/><path d="M64 60v15"/></g><ellipse cx="80" cy="34" rx="12" ry="14" fill="#2b2b3a"/><path d="M75 33q3 3 6 0M82 33q2 2 4 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="70" cy="24" r="6" fill="#fff"/></svg>
+                <span class="sheep-zzz">z z z</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Secret Project #3 -->
+          <article class="secret-row">
             <img
               src="assets/games/project3.webp"
-              alt="Secret Project 3"
-              class="game-image"
+              alt=""
               loading="lazy"
               decoding="async"
             />
-            <div class="game-content">
+            <div class="secret-row-text">
               <span class="game-status status-brewing">Early Stages</span>
               <h3 class="game-title">Secret Project #3</h3>
               <p class="game-desc">
                 This one's still in the "scribbled on a napkin" phase. But we
                 promise it'll be worth the wait. Quick to learn, fun to master.
               </p>
-              <a href="#join" class="game-link">Be the first to know →</a>
             </div>
-          </div>
+            <a href="#join" class="game-link">Be the first to know →</a>
+          </article>
         </div>
       </section>
 
@@ -969,5 +1039,6 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="home-games.js"></script>
   </body>
 </html>

@@ -64,43 +64,47 @@
     </nav>
 
     <main id="main">
-      <!-- Hero: rules first -->
-      <section class="game-hero rules-hero">
-        <div class="game-hero-content">
-          <div class="game-hero-text">
+      <!-- Hero: big headline, fanned cards, quick facts -->
+      <section class="showcase-hero" aria-labelledby="hero-title">
+        <div class="showcase-inner">
+          <div>
             <div class="breadcrumb">
               <a href="index.html">← Back to all games</a>
             </div>
-            <h1>In<span class="title-sheep">Sheep</span>nia</h1>
-            <p class="game-tagline">
-              Count your sheep. Steal theirs. Fall asleep first.
+            <h1 id="hero-title">
+              <span class="hero-game">InSheepnia &middot; How to play</span>
+              <span class="line">Count your sheep.</span>
+              <span class="line">Steal theirs.</span>
+              <span class="line accent">Fall asleep first.</span>
+            </h1>
+            <p class="showcase-lead">
+              It's 3am and you're wide awake. Everyone has a secret number of
+              sheep they need to drift off. Get yours exactly right, while your
+              friends send wolves, fire alarms and double espressos your way.
             </p>
-
-            <div class="game-quick-info">
-              <div class="quick-info-item">
-                <span class="info-text">2-8 players</span>
-              </div>
-              <div class="quick-info-item">
-                <span class="info-text">10-15 mins</span>
-              </div>
-              <div class="quick-info-item">
-                <span class="info-text">Ages 8+</span>
-              </div>
-            </div>
-
             <div class="game-cta">
               <a href="#how-to-play" class="btn btn-primary">How to play</a>
               <a href="#cards" class="btn btn-secondary">Card guide</a>
             </div>
+            <div class="showcase-stats">
+              <div><strong>2-8</strong><span>players</span></div>
+              <div><strong>8+</strong><span>ages</span></div>
+              <div><strong>10-15</strong><span>minutes</span></div>
+              <div><strong>112</strong><span>cards</span></div>
+            </div>
           </div>
-
-          <div class="game-hero-image">
-            <img
-              src="assets/games/insheepnia-box.webp"
-              alt="The InSheepnia box: a sheep peeking over a full moon above a row of sleeping sheep"
-              width="738"
-              height="992"
-            />
+          <div class="showcase-visual">
+            <div
+              class="card-fan"
+              role="img"
+              aria-label="InSheepnia cards fanned out: a Black Sheep, 1 Sheep, 3 Sheep, 2 Sheep and the Wolf"
+            >
+              <img src="assets/insheepnia/cards/black-sheep.png" alt="" />
+              <img src="assets/insheepnia/cards/one-sheep.png" alt="" />
+              <img src="assets/insheepnia/cards/three-sheep.png" alt="" />
+              <img src="assets/insheepnia/cards/two-sheep.png" alt="" />
+              <img src="assets/insheepnia/cards/wolf.png" alt="" />
+            </div>
           </div>
         </div>
       </section>
