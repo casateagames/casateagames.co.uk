@@ -602,3 +602,82 @@
 @media (prefers-reduced-motion: reduce) {
   .sheep-pick-front { transition: none; }
 }
+
+/* Phones and small tablets: centre the rows, like the rest of the site */
+@media (max-width: 768px) {
+  .game-row-text,
+  .swn-demo-head,
+  .sheep-pick-text,
+  .secret-row,
+  .secret-row-text {
+    text-align: center;
+  }
+
+  .game-row-text .game-meta,
+  .game-row-buttons,
+  .swn-demo-head,
+  .swn-word,
+  .swn-actions,
+  .sheep-counter,
+  .sheep-pick,
+  .secret-row {
+    justify-content: center;
+  }
+
+  .game-row-text .game-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .swn-demo-table {
+    justify-content: center;
+  }
+
+  .swn-round {
+    margin: 0 auto;
+  }
+
+  .swn-piles {
+    flex-basis: 100%;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .swn-cards {
+    justify-content: center;
+  }
+
+  .swn-word {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .sheep-counter {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .sheep-field {
+    width: 100%;
+    flex-basis: auto;
+    max-width: 470px;
+  }
+
+  .sheep-pick {
+    flex-direction: column;
+  }
+
+  .sheep-pick-text,
+  .secret-row-text {
+    flex: none;
+    width: 100%;
+  }
+
+  .sheep-pick-card {
+    margin: 0 auto;
+  }
+
+  .secret-row {
+    flex-direction: column;
+  }
+}

@@ -1357,3 +1357,16 @@
 .keith strong {
   color: var(--coral);
 }
+
+/* Phones and small tablets: centre the hero, like the rest of the site */
+@media (max-width: 768px) {
+  .showcase-hero {
+    text-align: center;
+  }
+
+  .showcase-lead,
+  .showcase-stats {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
