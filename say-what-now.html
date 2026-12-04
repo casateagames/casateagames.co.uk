@@ -528,9 +528,10 @@
       </section>
 
       <!-- FAQ -->
-      <section class="game-faq" id="faq">
+      <section class="game-faq faq-chat" id="faq">
         <div class="game-faq-content">
           <h2>Questions About Say What Now?!</h2>
+          <p class="faq-sub">Tap a question. We'll answer with a straight face.</p>
 
           <div class="faq-item">
             <button
@@ -539,15 +540,19 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              Do I need to be good at spelling to play?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">Do I need to be good at spelling to play?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 Absolutely not! That's the whole point. This game is about
                 pronunciation, not spelling. If you can say it confidently,
                 you're golden.
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
 
@@ -558,15 +563,19 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              Do we have to use the Chaos cards?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">Do we have to use the Chaos cards?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 No. Chaos cards are optional, and the game works perfectly
                 without them. Add them if your group loves a bit of strategic
                 backstabbing.
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
 
@@ -577,15 +586,19 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              Can we make up our own rules?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">Can we make up our own rules?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 Please do! Home-brewing is what we're all about. Send yours in
                 through the <a href="#house-rules">house rules</a> section and
                 we might share it with other players.
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
 
@@ -596,11 +609,13 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              Can my kids play this?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">Can my kids play this?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 It depends on your kids! The game requires creative thinking
                 about phonetics and pronunciation. Players need to be
                 comfortable 'breaking spelling rules' (like using KS to make an
@@ -609,6 +624,8 @@
                 confusing rather than fun. That said, if you have a particularly
                 clever 8 year old who loves wordplay, they might enjoy it!
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
 
@@ -619,14 +636,18 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              How long does a game take?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">How long does a game take?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 Usually 30-45 minutes, but it depends on how much you argue over
                 pronunciations (which is half the fun).
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
 
@@ -637,16 +658,25 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              Is this like other word games?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">Is this like other word games?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 Not really! Most word games test vocabulary or spelling. Say
                 What Now?! is all about confidence, bluffing, and pronunciation.
                 Think party game meets word game.
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
+          </div>
+          <div class="faq-more">
+            <b>Still got a question?</b>
+            <p>Ask the humans. We usually reply faster than Larry fetches.</p>
+            <a href="mailto:hello@casateagames.co.uk" class="btn btn-primary" onclick="openContactModal(event)">Ask us anything</a>
           </div>
         </div>
       </section>

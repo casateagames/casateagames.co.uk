@@ -542,3 +542,41 @@
 @media (prefers-reduced-motion: reduce) {
   .insheepnia .box-card-image img { transition: none; }
 }
+
+/* ---------- Tricky moments: little tiles, each with its card ---------- */
+.tricky-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 1.25rem;
+}
+.tricky {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  background: #f2f5ff;
+  border-left: 4px solid var(--sky-cyan, #1ec8e0);
+  border-radius: 14px;
+  padding: 0.9rem 0.9rem 0.9rem 0.8rem;
+}
+.tricky img {
+  flex: 0 0 48px;
+  width: 48px;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: 0 4px 10px rgba(18, 34, 79, 0.2);
+  transform: rotate(-5deg);
+  margin-top: 0.15rem;
+}
+.tricky h4 { margin: 0 0 0.2rem; font-size: 1rem; font-weight: 900; color: var(--night, #1b2f6b); }
+.tricky p { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+@media (max-width: 480px) {
+  .tricky-grid { grid-template-columns: 1fr; }
+}
+
+/* Tricky moments: 3 to a row on bigger screens, card on top of the words */
+@media (min-width: 700px) {
+  .tricky-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tricky { flex-direction: column; gap: 0.55rem; padding: 0.9rem; }
+  .tricky img { flex: none; width: 44px; margin-top: 0; }
+}

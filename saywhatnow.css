@@ -1387,3 +1387,220 @@
       #fff6df;
   }
 }
+
+/* =========================================================
+   GAME PAGE FAQs: chat bubbles (same idea as the homepage).
+   Say What Now?! answers in yellow; InSheepnia answers in sky blue.
+   ========================================================= */
+.faq-chat h2 { margin-bottom: 0.5rem; }
+.faq-sub { text-align: center; font-size: 1.1rem; opacity: 0.8; margin: 0 0 2.5rem; }
+.faq-chat .faq-item { background: transparent; box-shadow: none; overflow: visible; margin-bottom: 1.2rem; }
+.faq-chat .faq-question {
+  position: relative;
+  gap: 0.9rem;
+  justify-content: flex-start;
+  background: #fff;
+  border-radius: 22px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+  color: var(--ink);
+  transition: transform 0.2s ease;
+}
+.faq-chat .faq-question:hover { background: #fff; transform: translateY(-2px) rotate(-0.4deg); }
+.faq-chat .faq-question:focus-visible { outline-offset: 3px; }
+.faq-chat .faq-question::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  bottom: -11px;
+  border-width: 12px 12px 0 0;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+}
+.faq-emoji {
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 1000;
+  background: #ffc531;
+  color: #2a1745;
+}
+.faq-q { flex: 1; }
+.faq-chat .faq-icon {
+  flex: 0 0 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fffef9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), background 0.2s;
+}
+.faq-chat .faq-item.open .faq-icon {
+  transform: rotate(225deg);
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+}
+.faq-chat .faq-answer,
+.faq-chat .faq-item.open .faq-answer { padding: 0 0 0 3.5rem; }
+.faq-chat .faq-item.open .faq-answer { padding-top: 1.3rem; }
+.faq-reply {
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.faq-chat .faq-reply p {
+  margin: 0;
+  opacity: 1;
+  background: #ffc531;
+  color: #2a1745;
+  border-radius: 22px 22px 6px 22px;
+  padding: 1rem 1.2rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.faq-chat .faq-reply a { color: #2a1745; font-weight: 900; }
+.faq-avatar {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+.faq-more {
+  margin-top: 2.5rem;
+  text-align: center;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 26px;
+  padding: 1.6rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+  transform: rotate(-0.8deg);
+}
+.faq-more b { font-size: 1.35rem; }
+.faq-more p { margin: 0.35rem 0 1rem; opacity: 0.75; }
+
+/* InSheepnia night version */
+.insheepnia .faq-sub { color: #fff4d6; }
+.insheepnia .faq-emoji { background: #1b2f6b; color: #ffd54a; }
+.insheepnia .faq-chat .faq-reply p { background: #1ec8e0; color: #12224f; }
+.insheepnia .faq-chat .faq-reply a { color: #12224f; }
+.insheepnia .faq-chat .faq-item { background: transparent; }
+
+@media (max-width: 600px) {
+  .faq-chat .faq-answer,
+  .faq-chat .faq-item.open .faq-answer { padding-left: 1rem; }
+  .faq-avatar { flex-basis: 36px; width: 36px; height: 36px; }
+  .faq-chat .faq-question { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-chat .faq-question, .faq-chat .faq-icon { transition: none; }
+}
+
+/* =========================================================
+   SHOP: InSheepnia card on its own, then the secret projects
+   ========================================================= */
+.games-grid-solo { grid-template-columns: minmax(0, 460px); justify-content: center; }
+.game-reserve-note { margin: 0 0 1rem; font-size: 0.92rem; font-weight: 800; color: #1b2f6b; }
+.more-games .brewing { max-width: 1100px; margin: 3.5rem auto 0; }
+
+/* =========================================================
+   STILL BREWING: three secret projects as mugs of tea
+   ========================================================= */
+.brewing { padding: 1.5rem 0 0.5rem; }
+.brewing-head { text-align: center; margin-bottom: 2rem; }
+.brewing-head h3 { margin: 0; font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 900; }
+.brewing-head p { margin: 0.5rem auto 0; max-width: 560px; font-size: 1.1rem; opacity: 0.75; }
+.brewing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+.brew-card {
+  background: #fff;
+  border-radius: 28px;
+  padding: 1.6rem 1.5rem 1.5rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.brew-card:nth-child(2) { transform: rotate(1deg); }
+.brew-card:nth-child(3) { transform: rotate(-1deg); }
+.brew-card:hover { transform: translateY(-6px) rotate(0deg); }
+.brew-card h4 { margin: 0.75rem 0 0.25rem; font-size: 1.35rem; font-weight: 900; }
+.brew-mug { display: block; width: 110px; height: 110px; margin: 0 auto 0.25rem; font-family: var(--font); }
+.brew-steam path {
+  fill: none;
+  stroke: #b8c4c4;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: brew-rise 3s ease-in-out infinite;
+}
+.brew-steam path:nth-child(2) { animation-delay: 1s; }
+.brew-steam path:nth-child(3) { animation-delay: 2s; }
+@keyframes brew-rise {
+  0% { transform: translateY(8px); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateY(-12px); opacity: 0; }
+}
+.brew-tag {
+  display: inline-block;
+  font-weight: 900;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--peach);
+}
+.brew-tag-ink { background: var(--ink); color: #fff; }
+.brew-tag-purple { background: #7a22b8; color: #fff; }
+.brew-desc { margin: 0.6rem 0 0; font-size: 0.95rem; line-height: 2; opacity: 0.85; }
+.redact {
+  display: inline-block;
+  height: 0.9em;
+  max-width: 40%;
+  border-radius: 3px;
+  background: var(--ink);
+  vertical-align: middle;
+  margin: 0 2px;
+}
+.brew-meter { display: flex; gap: 6px; margin: 1rem 0 0.35rem; }
+.brew-meter i { flex: 1; height: 10px; border-radius: 99px; background: #eee8dc; }
+.brew-meter i.on { background: var(--teal); }
+.brew-steps {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+}
+.brewing-cta { text-align: center; margin: 2rem 0 0; }
+
+@media (max-width: 860px) {
+  .brewing-grid { grid-template-columns: minmax(0, 420px); justify-content: center; }
+  .brew-card, .brew-card:nth-child(2), .brew-card:nth-child(3) { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brew-steam path { animation: none; opacity: 0.7; }
+  .brew-card { transition: none; }
+}

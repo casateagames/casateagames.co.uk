@@ -658,8 +658,9 @@
         </div>
       </section>
 
-      <section class="faq section-animate" id="faq">
+      <section class="faq faq-chat section-animate" id="faq">
         <h2>Questions? We've Got Answers</h2>
+        <p class="faq-sub">Tap a question and one of us will answer. Larry is on his break.</p>
 
         <div class="faq-item">
           <button
@@ -668,16 +669,20 @@
             onclick="toggleFAQ(this)"
             aria-expanded="false"
           >
-            How can I buy Say What Now?!
-            <span class="faq-icon" aria-hidden="true">▼</span>
+            <span class="faq-emoji" style="background:#ffc531" aria-hidden="true">&#128722;</span>
+            <span class="faq-q">How can I buy Say What Now?!</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>
+            <div class="faq-reply">
+              <p>
               Straight from us, no middleman. Head to
               <a href="shop.html">our shop</a> and check out securely with
               Stripe. UK delivery is included in the price, and we'll have
               copies at conventions too.
             </p>
+              <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+            </div>
           </div>
         </div>
 
@@ -688,11 +693,13 @@
             onclick="toggleFAQ(this)"
             aria-expanded="false"
           >
-            When can I get InSheepnia?
-            <span class="faq-icon" aria-hidden="true">▼</span>
+            <span class="faq-emoji" style="background:#1b2f6b" aria-hidden="true">&#128017;</span>
+            <span class="faq-q">When can I get InSheepnia?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>
+            <div class="faq-reply">
+              <p>
               Very soon! It launches at Manchester Board Game Festival on 19
               and 20 December (12-5pm), where you can play it and pick up a
               copy. You can <a href="#reserve">reserve one now</a> and pay when
@@ -700,6 +707,8 @@
               shortly after, so <a href="#join">join our mailing list</a> and
               we'll tell you the moment it's ready.
             </p>
+              <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+            </div>
           </div>
         </div>
 
@@ -710,15 +719,19 @@
             onclick="toggleFAQ(this)"
             aria-expanded="false"
           >
-            Can I playtest your games?
-            <span class="faq-icon" aria-hidden="true">▼</span>
+            <span class="faq-emoji" style="background:#53c7c6" aria-hidden="true">&#127922;</span>
+            <span class="faq-q">Can I playtest your games?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>
+            <div class="faq-reply">
+              <p>
               Absolutely! Sign up for our playtest list and we'll send you
               invites when we need fresh perspectives. We value honest feedback
               and there might be some goodies involved.
             </p>
+              <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+            </div>
           </div>
         </div>
 
@@ -729,16 +742,20 @@
             onclick="toggleFAQ(this)"
             aria-expanded="false"
           >
-            What makes your games different?
-            <span class="faq-icon" aria-hidden="true">▼</span>
+            <span class="faq-emoji" style="background:#d13d3d" aria-hidden="true">&#10024;</span>
+            <span class="faq-q">What makes your games different?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>
+            <div class="faq-reply">
+              <p>
               They're quick to learn, full of laughs, and made to be played
               your way. Every game has its own page of house rules from
               players, and if you invent a good one, send it in and we'll share
               it.
             </p>
+              <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+            </div>
           </div>
         </div>
 
@@ -749,16 +766,20 @@
             onclick="toggleFAQ(this)"
             aria-expanded="false"
           >
-            Will you ship internationally?
-            <span class="faq-icon" aria-hidden="true">▼</span>
+            <span class="faq-emoji" style="background:#7a22b8" aria-hidden="true">&#127757;</span>
+            <span class="faq-q">Will you ship internationally?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>
+            <div class="faq-reply">
+              <p>
               Our shop delivers to UK addresses. Outside the UK?
               <a href="mailto:hello@casateagames.co.uk" onclick="openContactModal(event)">Get in touch</a>
               with your address and which game you'd like, and we'll get a
               postage quote and send you the price.
             </p>
+              <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+            </div>
           </div>
         </div>
 
@@ -769,11 +790,13 @@
             onclick="toggleFAQ(this)"
             aria-expanded="false"
           >
-            Can I suggest a house rule?
-            <span class="faq-icon" aria-hidden="true">▼</span>
+            <span class="faq-emoji" style="background:#fff6df" aria-hidden="true">&#128220;</span>
+            <span class="faq-q">Can I suggest a house rule?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>
+            <div class="faq-reply">
+              <p>
               PLEASE DO! We love seeing how people adapt our games. Send yours
               in through the house rules section on the
               <a href="say-what-now.html#house-rules">Say What Now?!</a> or
@@ -781,7 +804,15 @@
               share it on Instagram or TikTok.
               The best ones might become official variants!
             </p>
+              <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+            </div>
           </div>
+        </div>
+
+        <div class="faq-more">
+          <b>Still got a question?</b>
+          <p>Ask the humans. We usually reply faster than Larry fetches.</p>
+          <a href="mailto:hello@casateagames.co.uk" class="btn btn-primary" onclick="openContactModal(event)">Ask us anything</a>
         </div>
       </section>
 

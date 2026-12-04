@@ -1405,3 +1405,121 @@
   .brew-steam path { animation: none; opacity: 0.7; }
   .brew-card { transition: none; }
 }
+
+/* =========================================================
+   FAQ: chat bubbles. Uses the same toggleFAQ() and .open class as before.
+   ========================================================= */
+.faq-chat h2 { margin-bottom: 0.5rem; }
+.faq-sub { text-align: center; font-size: 1.1rem; opacity: 0.75; margin: 0 0 2.5rem; }
+.faq-chat .faq-item {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  margin-bottom: 1.2rem;
+}
+.faq-chat .faq-question {
+  position: relative;
+  gap: 0.9rem;
+  justify-content: flex-start;
+  background: #fff;
+  border-radius: 22px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+  color: var(--ink);
+  transition: transform 0.2s ease;
+}
+.faq-chat .faq-question:hover { background: #fff; transform: translateY(-2px) rotate(-0.4deg); }
+.faq-chat .faq-question:focus-visible { outline-offset: 3px; }
+.faq-chat .faq-question::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  bottom: -11px;
+  border-width: 12px 12px 0 0;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+}
+.faq-emoji {
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.faq-q { flex: 1; }
+.faq-chat .faq-icon {
+  flex: 0 0 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fffef9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), background 0.2s;
+}
+.faq-chat .faq-item.open .faq-icon {
+  transform: rotate(225deg);
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+}
+.faq-chat .faq-answer,
+.faq-chat .faq-item.open .faq-answer { padding: 0 0 0 3.5rem; }
+.faq-chat .faq-item.open .faq-answer { padding-top: 1.3rem; }
+.faq-reply {
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.faq-chat .faq-reply p {
+  margin: 0;
+  opacity: 1;
+  background: var(--teal);
+  color: #0f2e2e;
+  border-radius: 22px 22px 6px 22px;
+  padding: 1rem 1.2rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.faq-chat .faq-reply a { color: #0f2e2e; font-weight: 900; }
+.faq-avatar {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+.faq-more {
+  margin-top: 2.5rem;
+  text-align: center;
+  background: #fff;
+  border-radius: 26px;
+  padding: 1.6rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+  transform: rotate(-0.8deg);
+}
+.faq-more b { font-size: 1.35rem; }
+.faq-more p { margin: 0.35rem 0 1rem; opacity: 0.75; }
+
+@media (max-width: 600px) {
+  .faq-chat .faq-answer,
+  .faq-chat .faq-item.open .faq-answer { padding-left: 1rem; }
+  .faq-avatar { flex-basis: 36px; width: 36px; height: 36px; }
+  .faq-chat .faq-question { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-chat .faq-question, .faq-chat .faq-icon { transition: none; }
+}

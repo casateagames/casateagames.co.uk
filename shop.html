@@ -511,9 +511,10 @@
       </section>
 
       <!-- FAQ -->
-      <section class="game-faq" id="faq">
+      <section class="game-faq faq-chat" id="faq">
         <div class="game-faq-content">
           <h2>Before you buy</h2>
+          <p class="faq-sub">Tap a question. No small print, promise.</p>
 
           <div class="faq-item">
             <button
@@ -522,16 +523,20 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              Is there a rulebook in the box?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">Is there a rulebook in the box?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 No paper rulebook. The rules live on
                 <a href="say-what-now.html#how-to-play">our rules page</a>, and
                 a QR code on the box takes you straight there. We've left room
                 for you to bend the rules and make the game your own.
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
 
@@ -542,15 +547,19 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              Do I need to be good at spelling to play?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">Do I need to be good at spelling to play?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 Absolutely not! That's the whole point. This game is about
                 pronunciation, not spelling. If you can say it confidently,
                 you're golden.
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
 
@@ -561,17 +570,21 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              Can my kids play this?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">Can my kids play this?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 It depends on your kids! Players need to be comfortable
                 'breaking spelling rules' and defending their choices with
                 confidence. Younger players who are still learning standard
                 spelling might find it confusing rather than fun, but a clever
                 child who loves wordplay might enjoy it.
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
 
@@ -582,15 +595,19 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              Where do you deliver?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">Where do you deliver?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 We post with Royal Mail Tracked 48 to addresses in the United
                 Kingdom, and delivery is included in the price. See
                 <a href="#delivery">delivery and returns</a> for timings.
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
 
@@ -601,15 +618,24 @@
               onclick="toggleFAQ(this)"
               aria-expanded="false"
             >
-              Is paying safe?
-              <span class="faq-icon" aria-hidden="true">▼</span>
+              <span class="faq-emoji" aria-hidden="true">?</span>
+              <span class="faq-q">Is paying safe?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              <p>
+              <div class="faq-reply">
+                <p>
                 Payments are handled by Stripe. Your card details go straight to
                 Stripe and never pass through our website.
               </p>
+                <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              </div>
             </div>
+          </div>
+          <div class="faq-more">
+            <b>Still got a question?</b>
+            <p>Ask the humans. We usually reply faster than Larry fetches.</p>
+            <a href="mailto:hello@casateagames.co.uk" class="btn btn-primary" onclick="openContactModal(event)">Ask us anything</a>
           </div>
         </div>
       </section>
@@ -617,7 +643,7 @@
       <!-- More from us (not buyable yet) -->
       <section class="more-games">
         <h2>More from Casa Tea Games</h2>
-        <div class="games-grid">
+        <div class="games-grid games-grid-solo">
           <div class="game-card">
             <img
               src="assets/games/insheepnia-main.webp"
@@ -633,32 +659,66 @@
                 It's 3am and you're wide awake. Count your sheep, steal theirs,
                 and hit your secret number exactly to fall asleep first.
               </p>
+              <p class="game-reserve-note">
+                Launching at Manchester Board Game Festival, 19-20 December.
+                Reserve one now and pay &pound;15 when you collect it.
+              </p>
               <div class="game-links">
                 <a href="insheepnia.html" class="game-link">How to play →</a>
-                <a href="index.html#join" class="game-link">Hear when it's out →</a>
+                <a href="index.html#reserve" class="game-link">Reserve a copy →</a>
               </div>
             </div>
           </div>
-          <div class="game-card">
-            <img
-              src="assets/games/project3.webp"
-              alt="Secret Project 3"
-              class="game-image"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="game-content">
-              <span class="game-status status-brewing">Early Stages</span>
-              <h3 class="game-title">Secret Project #3</h3>
-              <p class="game-desc">
-                Still in the "scribbled on a napkin" phase. Quick to learn, fun
-                to master.
-              </p>
-              <a href="index.html#join" class="game-link"
-                >Be the first to know →</a
-              >
-            </div>
+        </div>
+
+          <!-- Still brewing: the three secret projects -->
+        <div class="brewing">
+          <div class="brewing-head">
+            <h3>Still brewing <span aria-hidden="true">&#9749;</span></h3>
+            <p>Three more games on the go. We can't say much yet, but here's how they're coming along.</p>
           </div>
+          <div class="brewing-grid">
+          <article class="brew-card">
+            <svg class="brew-mug" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <g class="brew-steam"><path d="M42 36q-8-10 0-20"/><path d="M60 34q-8-10 0-20"/><path d="M78 36q-8-10 0-20"/></g>
+              <path d="M22 44h70v38a22 22 0 0 1-22 22H44a22 22 0 0 1-22-22z" fill="#53c7c6" stroke="#1a1a1a" stroke-width="4"/>
+              <path d="M92 54h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+              <text x="57" y="84" text-anchor="middle" font-weight="900" font-size="28" fill="#fff">#3</text>
+            </svg>
+            <span class="brew-tag ">Rough prototype</span>
+            <h4>Secret Project #3</h4>
+            <p class="brew-desc">A game about <span class="redact" style="width:80px" role="img" aria-label="redacted"></span> <span class="redact" style="width:50px" role="img" aria-label="redacted"></span> where everyone <span class="redact" style="width:46px" role="img" aria-label="redacted"></span> to <span class="redact" style="width:90px" role="img" aria-label="redacted"></span> first. Contains mild peril.</p>
+            <div class="brew-meter" role="img" aria-label="Stage: Prototype (2 of 4)"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            <div class="brew-steps" aria-hidden="true"><span>Napkin</span><span>Prototype</span><span>Playtest</span><span>Box</span></div>
+          </article>
+          <article class="brew-card">
+            <svg class="brew-mug" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <g class="brew-steam"><path d="M42 36q-8-10 0-20"/><path d="M60 34q-8-10 0-20"/><path d="M78 36q-8-10 0-20"/></g>
+              <path d="M22 44h70v38a22 22 0 0 1-22 22H44a22 22 0 0 1-22-22z" fill="#d13d3d" stroke="#1a1a1a" stroke-width="4"/>
+              <path d="M92 54h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+              <text x="57" y="84" text-anchor="middle" font-weight="900" font-size="28" fill="#fff">#4</text>
+            </svg>
+            <span class="brew-tag brew-tag-ink">Online prototype</span>
+            <h4>Secret Project #4</h4>
+            <p class="brew-desc">Grab your <span class="redact" style="width:70px" role="img" aria-label="redacted"></span>, find your <span class="redact" style="width:60px" role="img" aria-label="redacted"></span>, and whatever you do, don't <span class="redact" style="width:44px" role="img" aria-label="redacted"></span> the <span class="redact" style="width:90px" role="img" aria-label="redacted"></span>. Bring snacks.</p>
+            <div class="brew-meter" role="img" aria-label="Stage: Prototype (2 of 4)"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            <div class="brew-steps" aria-hidden="true"><span>Napkin</span><span>Prototype</span><span>Playtest</span><span>Box</span></div>
+          </article>
+          <article class="brew-card">
+            <svg class="brew-mug" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <g class="brew-steam"><path d="M42 36q-8-10 0-20"/><path d="M60 34q-8-10 0-20"/><path d="M78 36q-8-10 0-20"/></g>
+              <path d="M22 44h70v38a22 22 0 0 1-22 22H44a22 22 0 0 1-22-22z" fill="#7a22b8" stroke="#1a1a1a" stroke-width="4"/>
+              <path d="M92 54h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+              <text x="57" y="84" text-anchor="middle" font-weight="900" font-size="28" fill="#fff">#5</text>
+            </svg>
+            <span class="brew-tag brew-tag-purple">Very napkin</span>
+            <h4>Secret Project #5</h4>
+            <p class="brew-desc">A <span class="redact" style="width:40px" role="img" aria-label="redacted"></span> <span class="redact" style="width:70px" role="img" aria-label="redacted"></span> where your <span class="redact" style="width:56px" role="img" aria-label="redacted"></span> <span class="redact" style="width:40px" role="img" aria-label="redacted"></span> the <span class="redact" style="width:64px" role="img" aria-label="redacted"></span>. Larry has asked to be involved.</p>
+            <div class="brew-meter" role="img" aria-label="Stage: Napkin (1 of 4)"><i class="on"></i><i></i><i></i><i></i></div>
+            <div class="brew-steps" aria-hidden="true"><span>Napkin</span><span>Prototype</span><span>Playtest</span><span>Box</span></div>
+          </article>
+          </div>
+          <p class="brewing-cta"><a href="index.html#join" class="btn btn-primary">Be the first to know &rarr;</a></p>
         </div>
       </section>
 
@@ -859,6 +919,6 @@
 
     <script src="script.js"></script>
     <script src="saywhatnow.js"></script>
-    <script src="protect-images.js" defer></script>
+      <script src="protect-images.js" defer></script>
   </body>
 </html>
