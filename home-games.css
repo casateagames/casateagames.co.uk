@@ -1,3 +1,4 @@
+
 /* ==========================================================
    HOMEPAGE GAME ROWS
    Say What Now?! (yellow, with a playable round), InSheepnia
@@ -24,6 +25,10 @@
   font-weight: 900;
   line-height: 1.05;
   margin: 0.75rem 0 0.75rem;
+}
+
+.nowrap {
+  white-space: nowrap; /* keeps the ® on the same line as "Now?!" */
 }
 
 .game-row-text .game-desc {
@@ -603,8 +608,8 @@
   .sheep-pick-front { transition: none; }
 }
 
-/* Phones and small tablets: centre the rows, like the rest of the site */
-@media (max-width: 768px) {
+/* Phones and tablets: once a row stacks, centre it, like the rest of the site */
+@media (max-width: 860px) {
   .game-row-text,
   .swn-demo-head,
   .sheep-pick-text,
