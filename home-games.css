@@ -1523,3 +1523,24 @@
 @media (prefers-reduced-motion: reduce) {
   .faq-chat .faq-question, .faq-chat .faq-icon { transition: none; }
 }
+
+/* =========================================================
+   INSHEEPNIA ROW: the one-minute how-to-play video
+   ========================================================= */
+.sheep-video { margin: 0 auto; width: 100%; max-width: 760px; }
+.sheep-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  background: #12224f;
+  border: 3px solid var(--star, #ffd54a);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+.sheep-video figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-weight: 800;
+  color: #fff4d6;
+}

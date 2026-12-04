@@ -168,8 +168,9 @@
                 <span class="meta-item">£20, UK delivery included</span>
               </div>
               <p class="game-desc">
-                A word-party game where pronunciation beats spelling. Confidence
-                is your secret weapon, and wild comebacks are expected.
+                Mix sound cards into words and get creative with how you say
+                them. Put on an accent, stretch a vowel, mumble the bit you're
+                not sure about. If it sounds right, it counts.
               </p>
               <div class="game-row-buttons">
                 <a href="shop.html" class="btn btn-primary">Buy it now</a>
@@ -236,7 +237,7 @@
                 and hit your secret number exactly to fall asleep first.
               </p>
               <div class="game-row-buttons">
-                <a href="#reserve" class="btn btn-primary">Reserve a copy</a>
+                <a href="#join" class="btn btn-primary">Hear when it's out</a>
                 <a href="insheepnia.html" class="btn btn-secondary">How to play</a>
               </div>
             </div>
@@ -250,6 +251,21 @@
                 decoding="async"
               />
             </div>
+
+            <!-- One-minute how-to-play video (click to play, never autoplays) -->
+            <figure class="game-row-extra sheep-video">
+              <video
+                controls
+                playsinline
+                preload="none"
+                controlslist="nodownload"
+                poster="assets/insheepnia/insheepnia-how-to-play-poster.webp"
+                aria-describedby="sheepVideoNote"
+              >
+                <source src="assets/insheepnia/insheepnia-how-to-play.mp4" type="video/mp4" />
+              </video>
+              <figcaption id="sheepVideoNote">See a whole game in one minute (sound on).</figcaption>
+            </figure>
 
             <!-- Pick a card. home-games.js flips a random power card; without JS the panel stays hidden. -->
             <div class="game-row-extra sheep-pick" id="sheepPick" hidden>
@@ -284,62 +300,6 @@
               </div>
             </div>
 
-            <!-- Reserve a copy for Manchester. Netlify Forms: submissions appear under Forms > "reserve". -->
-            <div class="game-row-extra sheep-reserve" id="reserve">
-              <div class="reserve-intro">
-                <h4>Reserve a copy for Manchester</h4>
-                <p>
-                  We'll put one aside with your name on it. Collect it from our
-                  stand at Manchester Board Game Festival, 19-20 December,
-                  12-5pm, and pay &pound;15 when you pick it up.
-                </p>
-              </div>
-              <form
-                class="reserve-form"
-                id="reserveForm"
-                name="reserve"
-                method="POST"
-                data-netlify="true"
-                data-netlify-honeypot="bot-field"
-              >
-                <input type="hidden" name="form-name" value="reserve" />
-                <p hidden>
-                  <label>Don't fill this out if you're human: <input name="bot-field" /></label>
-                </p>
-                <label>
-                  <span>Name</span>
-                  <input type="text" name="name" autocomplete="name" required />
-                </label>
-                <label>
-                  <span>Email</span>
-                  <input type="email" name="email" autocomplete="email" required />
-                </label>
-                <label>
-                  <span>Copies</span>
-                  <select name="copies">
-                    <option>1</option><option>2</option><option>3</option><option>4</option>
-                  </select>
-                </label>
-                <label>
-                  <span>Collecting on</span>
-                  <select name="day">
-                    <option>Saturday 19th</option>
-                    <option>Sunday 20th</option>
-                    <option>Not sure yet</option>
-                  </select>
-                </label>
-                <button type="submit" class="btn btn-primary">Reserve mine</button>
-                <p class="reserve-note">
-                  We'll only use your details to sort your reservation.
-                  See our <a class="link-inherit" href="privacy.html">privacy policy</a>.
-                </p>
-                <p class="reserve-error" role="alert"></p>
-              </form>
-              <p class="reserve-done" id="reserveDone" role="status" hidden>
-                Done! A copy of InSheepnia has your name on it. Come and find us at
-                Manchester Board Game Festival, 19-20 December, 12-5pm.
-              </p>
-            </div>
           </article>
 
           <!-- Still brewing: the three secret projects -->
@@ -702,8 +662,7 @@
               <p>
               Very soon! It launches at Manchester Board Game Festival on 19
               and 20 December (12-5pm), where you can play it and pick up a
-              copy. You can <a href="#reserve">reserve one now</a> and pay when
-              you collect it. It'll be in <a href="shop.html">our shop</a>
+              copy. It'll be in <a href="shop.html">our shop</a>
               shortly after, so <a href="#join">join our mailing list</a> and
               we'll tell you the moment it's ready.
             </p>
