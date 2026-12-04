@@ -116,22 +116,61 @@
   }
 
   // ---------- 3. Sheep counter ----------
-  // Counts one sheep per jump, only while it's on screen.
+  // Counts one sheep per jump, only while it's on screen. Says something
+  // daft at certain numbers, then falls asleep at MAX_SHEEP.
   var countEl = document.getElementById("sheepCount");
+  var lineEl = document.getElementById("sheepLine");
+  var doneEl = document.getElementById("sheepDone");
+  var counterEl = countEl ? countEl.closest(".sheep-counter") : null;
+  var MAX_SHEEP = 50;
+  var SHEEP_LINES = {
+    5: "Feeling sleepy yet?",
+    10: "Still awake? Classic.",
+    15: "Try counting in a whisper.",
+    20: "This is exactly why we made a game about it.",
+    25: "Halfway there. Larry's already snoring.",
+    30: "Okay, you're just watching a sheep now.",
+    35: "The sheep is getting tired. Are you?",
+    40: "Someone make this person a warm milk.",
+    45: "Nearly... nearly..."
+  };
   if (countEl && !reduceMotion) {
     var sheep = 1;
     var timer = null;
+    var asleep = false;
     var start = function () {
-      if (timer) return;
+      if (timer || asleep) return;
       timer = setInterval(function () {
         sheep += 1;
         countEl.textContent = sheep + "\u2026";
+        if (SHEEP_LINES[sheep] && lineEl) lineEl.textContent = SHEEP_LINES[sheep];
+        if (sheep >= MAX_SHEEP) fallAsleep();
       }, 2400);
     };
     var stop = function () {
       clearInterval(timer);
       timer = null;
     };
+    var fallAsleep = function () {
+      stop();
+      asleep = true;
+      countEl.textContent = MAX_SHEEP + "!";
+      if (lineEl) lineEl.textContent = "50 sheep and still awake? You need a quicker way to fall asleep.";
+      if (counterEl) counterEl.classList.add("is-asleep");
+      if (doneEl) doneEl.hidden = false;
+    };
+    var recount = document.getElementById("sheepRecount");
+    if (recount) {
+      recount.addEventListener("click", function () {
+        asleep = false;
+        sheep = 1;
+        countEl.textContent = "1\u2026";
+        if (lineEl) lineEl.textContent = "Can't sleep? Count along.";
+        if (counterEl) counterEl.classList.remove("is-asleep");
+        if (doneEl) doneEl.hidden = true;
+        start();
+      });
+    }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { if (en.isIntersecting) start(); else stop(); });
@@ -191,4 +230,32 @@
 
     pickPanel.hidden = false;
   }
+})();
+
+// ---------- 5. Reserve a copy (Netlify form, sent in the background) ----------
+(function () {
+  var form = document.getElementById("reserveForm");
+  var done = document.getElementById("reserveDone");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = form.querySelector(".reserve-error");
+    var btn = form.querySelector("button[type=submit]");
+    if (err) err.textContent = "";
+    if (btn) { btn.disabled = true; btn.textContent = "Reserving…"; }
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString()
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        form.hidden = true;
+        if (done) { done.hidden = false; done.focus && done.focus(); }
+      })
+      .catch(function () {
+        if (err) err.textContent = "Sorry, that didn't go through. Please try again, or email hello@casateagames.co.uk.";
+        if (btn) { btn.disabled = false; btn.textContent = "Reserve mine"; }
+      });
+  });
 })();

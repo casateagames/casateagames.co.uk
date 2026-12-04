@@ -236,7 +236,7 @@
                 and hit your secret number exactly to fall asleep first.
               </p>
               <div class="game-row-buttons">
-                <a href="#join" class="btn btn-primary">Hear when it's out</a>
+                <a href="#reserve" class="btn btn-primary">Reserve a copy</a>
                 <a href="insheepnia.html" class="btn btn-secondary">How to play</a>
               </div>
             </div>
@@ -277,6 +277,68 @@
                 <svg class="sheep-jumper" viewBox="0 0 96 80"><g fill="#fff"><circle cx="30" cy="38" r="16"/><circle cx="48" cy="30" r="17"/><circle cx="64" cy="38" r="15"/><circle cx="40" cy="50" r="15"/><circle cx="58" cy="50" r="14"/></g><g stroke="#2b2b3a" stroke-width="5" stroke-linecap="round"><path d="M34 62v14"/><path d="M44 63v13"/><path d="M56 63v13"/><path d="M64 60v15"/></g><ellipse cx="80" cy="34" rx="12" ry="14" fill="#2b2b3a"/><path d="M75 33q3 3 6 0M82 33q2 2 4 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="70" cy="24" r="6" fill="#fff"/></svg>
                 <span class="sheep-zzz">z z z</span>
               </div>
+              <p class="sheep-line" id="sheepLine" aria-live="polite">Can't sleep? Count along.</p>
+              <div class="sheep-done" id="sheepDone" hidden>
+                <a href="insheepnia.html" class="btn btn-primary">Play InSheepnia instead</a>
+                <button type="button" class="btn-recount" id="sheepRecount">Count again</button>
+              </div>
+            </div>
+
+            <!-- Reserve a copy for Manchester. Netlify Forms: submissions appear under Forms > "reserve". -->
+            <div class="game-row-extra sheep-reserve" id="reserve">
+              <div class="reserve-intro">
+                <h4>Reserve a copy for Manchester</h4>
+                <p>
+                  We'll put one aside with your name on it. Collect it from our
+                  stand at Manchester Board Game Festival, 19-20 December,
+                  12-5pm, and pay &pound;15 when you pick it up.
+                </p>
+              </div>
+              <form
+                class="reserve-form"
+                id="reserveForm"
+                name="reserve"
+                method="POST"
+                data-netlify="true"
+                data-netlify-honeypot="bot-field"
+              >
+                <input type="hidden" name="form-name" value="reserve" />
+                <p hidden>
+                  <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+                </p>
+                <label>
+                  <span>Name</span>
+                  <input type="text" name="name" autocomplete="name" required />
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input type="email" name="email" autocomplete="email" required />
+                </label>
+                <label>
+                  <span>Copies</span>
+                  <select name="copies">
+                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Collecting on</span>
+                  <select name="day">
+                    <option>Saturday 19th</option>
+                    <option>Sunday 20th</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </label>
+                <button type="submit" class="btn btn-primary">Reserve mine</button>
+                <p class="reserve-note">
+                  We'll only use your details to sort your reservation.
+                  See our <a class="link-inherit" href="privacy.html">privacy policy</a>.
+                </p>
+                <p class="reserve-error" role="alert"></p>
+              </form>
+              <p class="reserve-done" id="reserveDone" role="status" hidden>
+                Done! A copy of InSheepnia has your name on it. Come and find us at
+                Manchester Board Game Festival, 19-20 December, 12-5pm.
+              </p>
             </div>
           </article>
 
@@ -364,20 +426,81 @@
       </section>
 
       <section class="story section-animate" id="about">
-        <div class="story-content">
-          <h2>Started over bottomless tapas</h2>
-          <p class="story-text">
-            We're Matt and Abby - two game-obsessed humans who spent years
-            tweaking rules at the dining table. One day at Las Iguanas (way too
-            much food, honestly), we decided: why not make our own games?
-          </p>
-          <p class="story-text">
-            <strong>Casa Tea Games&reg;</strong> was born that afternoon.
-            <em>Casa</em> = home, <em>tea</em> = brew. A place where we test
-            ideas until they're actually fun. We make games that are easy to
-            learn, fun to play, and even better when you add your own house
-            rules.
-          </p>
+        <div class="story-content story-v2">
+          <div class="story-top">
+            <div class="story-intro">
+              <span class="story-badge">Our origin story</span>
+              <h2>Started over <span class="story-mark">bottomless tapas</span></h2>
+              <p class="story-text">
+                We're Matt and Abby - two game-obsessed humans who spent years
+                tweaking rules at the dining table. One day at Las Iguanas (way too
+                much food, honestly), we decided: <strong>why not make our own
+                games?</strong>
+              </p>
+              <p class="story-text">
+                A place where we test ideas until they're actually fun. We make
+                games that are easy to learn, fun to play, and even better when
+                you add your own house rules.
+              </p>
+              <p class="name-sum">
+                <span class="sum-tile sum-casa"><b>Casa</b><small>home</small></span>
+                <span class="sum-op">+</span>
+                <span class="sum-tile sum-tea"><b>Tea</b><small>brew</small></span>
+                <span class="sum-op">=</span>
+                <span class="sum-tile sum-total"><b>Casa Tea Games&reg;</b><small>born that afternoon</small></span>
+              </p>
+            </div>
+
+            <div class="receipt">
+              <p class="receipt-head">LAS IGUANAS</p>
+              <p class="receipt-sub">TABLE FOR 2 (+ 1 BIG IDEA)</p>
+              <ul class="receipt-items">
+                <li><span>Bottomless tapas</span><span class="r-dots"></span><span>x&infin;</span></li>
+                <li><span>Pepsi Max</span><span class="r-dots"></span><span>too many</span></li>
+                <li><span>Napkin (rules on it)</span><span class="r-dots"></span><span>1</span></li>
+                <li><span>"Why not make our own?"</span><span class="r-dots"></span><span>free</span></li>
+              </ul>
+              <p class="receipt-total"><span>TOTAL</span><span class="r-dots"></span><span>1 games company</span></p>
+              <p class="receipt-thanks">*** WHY WASN'T LARRY INVITED? ***</p>
+            </div>
+          </div>
+
+          <div class="washing-line">
+            <svg class="line-string" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M0 6 Q500 80 1000 6" fill="none" stroke="#1a1a1a" stroke-width="3" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="founders">
+              <div class="polaroid">
+                <span class="peg" aria-hidden="true"></span>
+                <img src="assets/team/matt.webp" alt="Matt" loading="lazy" decoding="async" />
+                <div class="polaroid-caption">
+                  <div class="polaroid-name">Matt</div>
+                  <div class="polaroid-role">Rules Guy</div>
+                  <div class="polaroid-bio">Brings out that secret rule when he's losing.</div>
+                </div>
+              </div>
+              <div class="polaroid">
+                <span class="peg peg-yellow" aria-hidden="true"></span>
+                <img src="assets/team/abby.webp" alt="Abby" loading="lazy" decoding="async" />
+                <div class="polaroid-caption">
+                  <div class="polaroid-name">Abby</div>
+                  <div class="polaroid-role">Chaotic Energy</div>
+                  <div class="polaroid-bio">Consequences? Deal with 'em later.</div>
+                </div>
+              </div>
+              <div class="polaroid">
+                <span class="peg peg-night" aria-hidden="true"></span>
+                <img src="assets/team/larry.webp" alt="Larry" loading="lazy" decoding="async" />
+                <div class="polaroid-caption">
+                  <div class="polaroid-name">Larry</div>
+                  <div class="polaroid-role">Chief Morale Officer</div>
+                  <div class="polaroid-bio">Enjoys reorganising the board games on the bottom shelf.</div>
+                </div>
+                <span class="larry-sticker">&#128062; Larry approved</span>
+              </div>
+            </div>
+          </div>
+
           <div class="philosophy-quote">
             <p class="quote-text">
               "Playing board games and collecting board games are two separate
@@ -386,54 +509,6 @@
             <p class="quote-attribution">
               - Someone wise (probably Abby after buying another board game)
             </p>
-          </div>
-
-          <div class="founders">
-            <div class="polaroid">
-              <img
-                src="assets/team/matt.webp"
-                alt="Matt"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="polaroid-caption">
-                <div class="polaroid-name">Matt</div>
-                <div class="polaroid-role">Rules Guy</div>
-                <div class="polaroid-bio">
-                  Brings out that secret rule when he's losing.
-                </div>
-              </div>
-            </div>
-            <div class="polaroid">
-              <img
-                src="assets/team/abby.webp"
-                alt="Abby"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="polaroid-caption">
-                <div class="polaroid-name">Abby</div>
-                <div class="polaroid-role">Chaotic Energy</div>
-                <div class="polaroid-bio">
-                  Consequences? Deal with 'em later.
-                </div>
-              </div>
-            </div>
-            <div class="polaroid">
-              <img
-                src="assets/team/larry.webp"
-                alt="Larry"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="polaroid-caption">
-                <div class="polaroid-name">Larry</div>
-                <div class="polaroid-role">Chief Morale Officer</div>
-                <div class="polaroid-bio">
-                  Enjoys reorganising the board games on the bottom shelf.
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -461,7 +536,7 @@
                   <h3 class="t-title">See You at Manchester Board Game Festival!</h3>
                   <p class="t-body">
                     We'll be at Manchester Board Game Festival on 19 and 20
-                    December, and we're bringing our brand new game,
+                    December (12-5pm), and we're bringing our brand new game,
                     <a href="insheepnia.html">InSheepnia</a>! Come and play it
                     (and Say What Now?!), and grab a copy of either for
                     Christmas.
@@ -588,10 +663,11 @@
           <div class="faq-answer">
             <p>
               Very soon! It launches at Manchester Board Game Festival on 19
-              and 20 December, where you can play it and pick up a copy. It'll
-              be in <a href="shop.html">our shop</a> shortly after, so
-              <a href="#join">join our mailing list</a> and we'll tell you the
-              moment it's ready.
+              and 20 December (12-5pm), where you can play it and pick up a
+              copy. You can <a href="#reserve">reserve one now</a> and pay when
+              you collect it. It'll be in <a href="shop.html">our shop</a>
+              shortly after, so <a href="#join">join our mailing list</a> and
+              we'll tell you the moment it's ready.
             </p>
           </div>
         </div>
@@ -966,5 +1042,6 @@
 
     <script src="script.js"></script>
     <script src="home-games.js"></script>
+      <script src="protect-images.js" defer></script>
   </body>
 </html>
