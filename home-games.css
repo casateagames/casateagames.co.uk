@@ -692,3 +692,335 @@
     flex-direction: column;
   }
 }
+
+/* ==========================================================
+   WHAT PLAYTESTERS SAY
+   A big headline quote, KW-OY-F with the real cards, then
+   speech bubbles in each game's colours. On phones the bubbles
+   keep the existing swipe (style.css .testimonial-grid rules).
+   ========================================================== */
+
+.testimonials .pt-intro {
+  margin: -2rem auto 2.75rem;
+  font-size: 1.15rem;
+  opacity: 0.8;
+}
+
+.pt-feature {
+  max-width: 1160px;
+  margin: 0 auto 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.pt-big {
+  margin: 0;
+  border-radius: 30px;
+  padding: 2.5rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.pt-big blockquote {
+  margin: 0;
+  font-weight: 1000;
+  line-height: 1.15;
+}
+
+.pt-big figcaption {
+  font-weight: 800;
+}
+
+.pt-tag {
+  align-self: flex-start;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+}
+
+/* InSheepnia night sky */
+.pt-sheep {
+  color: #fff4d6;
+  background-color: #1b2f6b;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #ffd54a 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 140px 80px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 90px 160px, #fff 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 200px 120px, #ffd54a 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 240px 210px, #fff 50%, transparent 51%);
+  background-size: 260px 260px;
+}
+
+.pt-sheep blockquote {
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  color: #fff;
+}
+
+.pt-sheep .pt-pop {
+  color: #ffd54a;
+}
+
+.pt-sheep .pt-tag {
+  background: #1ec8e0;
+  color: #12224f;
+}
+
+.pt-sheep figcaption {
+  color: #b9c3e6;
+}
+
+.pt-sheep figcaption span {
+  color: #1ec8e0;
+}
+
+/* Say What Now?! yellow */
+.pt-swn {
+  background: #ffc531;
+  color: #2a1745;
+  align-items: center;
+  text-align: center;
+}
+
+.pt-swn blockquote {
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+}
+
+.pt-swn .pt-pop {
+  color: #7a22b8;
+  white-space: nowrap;
+}
+
+.pt-swn .pt-tag {
+  background: #2a1745;
+  color: #ffc531;
+}
+
+.pt-swn figcaption {
+  color: #4a3466;
+}
+
+.pt-cards {
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  aspect-ratio: 300 / 170;
+}
+
+.pt-cards img {
+  position: absolute;
+  width: 36%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 22px rgba(42, 23, 69, 0.33);
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.pt-cards img:nth-child(1) { left: 3%; top: 10%; transform: rotate(-10deg); }
+.pt-cards img:nth-child(2) { left: 32%; top: 0; }
+.pt-cards img:nth-child(3) { left: 61%; top: 10%; transform: rotate(10deg); }
+.pt-cards:hover img:nth-child(1) { transform: rotate(-16deg) translateX(-6px); }
+.pt-cards:hover img:nth-child(3) { transform: rotate(16deg) translateX(6px); }
+
+/* Speech bubbles */
+.testimonials .pt-bubble {
+  position: relative;
+  margin: 0 0 2.5rem;
+  padding: 1.4rem 1.4rem 1.5rem;
+  border-radius: 22px;
+  text-align: left;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.25s ease;
+}
+
+.testimonials .pt-bubble:hover {
+  transform: translateY(-6px) rotate(0deg);
+}
+
+/* The bubble's tail */
+.pt-bubble::after {
+  content: "";
+  position: absolute;
+  left: 34px;
+  bottom: -14px;
+  border-width: 16px 14px 0 0;
+  border-style: solid;
+  border-color: var(--bubble) transparent transparent transparent;
+}
+
+.pt-bubble blockquote {
+  margin: 0.75rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.pt-bubble blockquote.pt-short {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+/* The name sits under the bubble, beside the tail */
+.pt-bubble figcaption {
+  position: absolute;
+  left: 1.1rem;
+  bottom: -2.1rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #444;
+}
+
+.pt-bubble.is-swn {
+  --bubble: #ffc531;
+  background: #ffc531;
+  color: #2a1745;
+}
+
+.pt-bubble.is-swn .pt-tag {
+  background: #2a1745;
+  color: #ffc531;
+}
+
+.pt-bubble.is-insheepnia {
+  --bubble: #1b2f6b;
+  background: #1b2f6b;
+  color: #fff4d6;
+}
+
+.pt-bubble.is-insheepnia .pt-tag {
+  background: #1ec8e0;
+  color: #12224f;
+}
+
+/* Desktop: three over two, centred */
+@media (min-width: 769px) {
+  .testimonials .pt-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 1.75rem;
+  }
+
+  .testimonials .pt-bubble {
+    flex: 0 1 340px;
+    min-width: 0;
+  }
+}
+
+/* Phones: big quotes stack; bubbles keep the swipe */
+@media (max-width: 860px) {
+  .pt-feature {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonials .pt-intro {
+    margin-top: -1.75rem;
+  }
+
+  .pt-big {
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    align-items: center;
+  }
+
+  .pt-sheep .pt-tag,
+  .pt-swn .pt-tag {
+    align-self: center;
+  }
+
+  /* Room under each bubble for the name, and no tilt so they swipe cleanly */
+  .testimonials .pt-grid {
+    padding-bottom: 2.75rem;
+  }
+
+  .testimonials .pt-bubble {
+    margin-bottom: 0;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials .pt-bubble,
+  .pt-cards img {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   JOIN THE INNER CIRCLE: hook line, peeking sheep, perk cards
+   ========================================================= */
+.signup-hook {
+  font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+  font-weight: 900;
+  color: var(--coral);
+  margin: -0.25rem 0 0.5rem;
+}
+
+.join-peek {
+  position: relative;
+  max-width: 500px;
+  margin: 5.5rem auto 0;
+}
+.peek-sheep {
+  position: absolute;
+  left: 50%;
+  top: -78px;
+  width: 130px;
+  margin-left: -65px;
+  z-index: 0;
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.signup:hover .peek-sheep,
+.join-peek:focus-within .peek-sheep { transform: translateY(-12px); }
+.peek-eyes { transform-origin: center; transform-box: fill-box; animation: peek-blink 4s infinite; }
+@keyframes peek-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+.join-peek .signup-form { position: relative; z-index: 1; }
+.join-peek .signup-form input { position: relative; z-index: 1; background: #fff; }
+/* once someone has signed up and the form hides, the sheep goes too */
+.join-peek:has(.signup-form[hidden]) .peek-sheep { display: none; }
+
+.perk { padding: 1.4rem 1.2rem; transform: rotate(-1.5deg); transition: transform 0.3s ease; }
+.perk:hover { transform: rotate(0deg) translateY(-4px); }
+.perk-icon { font-size: 1.9rem; line-height: 1; margin-bottom: 0.5rem; }
+.perk-sub { margin: 0.4rem 0 0; font-size: 0.92rem; opacity: 0.75; line-height: 1.45; }
+.perk-sheep { background: var(--night, #1b2f6b); color: #fff4d6; transform: rotate(1deg); }
+.perk-sheep .perk-text { color: #ffd54a; }
+.perk-sheep .perk-sub { opacity: 0.9; }
+.perk-swn { background: #ffc531; color: #2a1745; transform: rotate(-1deg); }
+
+@media (max-width: 768px) {
+  .join-peek { margin-top: 5rem; }
+  .perk, .perk-sheep, .perk-swn { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek-sheep, .perk { transition: none; }
+  .peek-eyes { animation: none; }
+  .signup:hover .peek-sheep, .join-peek:focus-within .peek-sheep { transform: none; }
+}
+
+/* =========================================================
+   TIMELINE: Manchester card in InSheepnia night, on-sale card in SWN yellow
+   ========================================================= */
+.t-card.t-sheep {
+  background: #1b2f6b;
+  border-left-color: #ffd54a;
+}
+.t-card.t-sheep .t-title { color: #ffd54a; }
+.t-card.t-sheep .t-body { color: #fff4d6; opacity: 0.95; }
+.t-card.t-sheep a { color: #1ec8e0; }
+
+.t-card.t-swn { background: #ffc531; border-left-color: #2a1745; }
+.t-card.t-swn .t-title,
+.t-card.t-swn .t-body { color: #2a1745; }
+.t-card.t-swn .t-body { opacity: 0.9; }
+.t-card.t-swn a { color: #7a22b8; }
