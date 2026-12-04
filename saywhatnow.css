@@ -1370,3 +1370,20 @@
     margin-right: auto;
   }
 }
+
+/* Say What Now?! header: the Blender card burst, faded behind the words
+   and a little stronger behind the card fan. */
+.swn-hero {
+  background:
+    linear-gradient(90deg, rgba(255, 246, 223, 0.97) 0%, rgba(255, 246, 223, 0.9) 45%, rgba(255, 246, 223, 0.55) 75%, rgba(255, 246, 223, 0.45) 100%),
+    url("assets/games/swn-card-burst.webp") center / cover no-repeat,
+    #fff6df;
+}
+@media (max-width: 860px) {
+  /* Phones: no burst, the header goes back to its usual cream */
+  .swn-hero {
+    background: radial-gradient(circle at 85% 20%, rgba(255, 197, 49, 0.35) 0, transparent 50%),
+      radial-gradient(circle at 10% 90%, rgba(122, 34, 184, 0.1) 0, transparent 45%),
+      #fff6df;
+  }
+}

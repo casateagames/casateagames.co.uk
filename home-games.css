@@ -1302,3 +1302,22 @@
 @media (max-width: 480px) {
   .reserve-form { grid-template-columns: 1fr; }
 }
+
+/* =========================================================
+   SAY WHAT NOW?! row: Blender card burst behind it.
+   Yellow wash is strongest behind the words so they stay easy to read.
+   ========================================================= */
+.swn-row {
+  background:
+    linear-gradient(100deg, rgba(255, 197, 49, 0.94) 0%, rgba(255, 197, 49, 0.82) 42%, rgba(255, 197, 49, 0.35) 75%, rgba(255, 197, 49, 0.15) 100%),
+    url("assets/games/swn-card-burst.webp") center / cover no-repeat,
+    var(--swn-yellow);
+}
+@media (max-width: 860px) {
+  .swn-row {
+    background:
+      linear-gradient(180deg, rgba(255, 197, 49, 0.15) 0%, rgba(255, 197, 49, 0.45) 13%, rgba(255, 197, 49, 0.96) 22%),
+      url("assets/games/swn-card-burst.webp") center top / 200% auto no-repeat,
+      var(--swn-yellow);
+  }
+}
