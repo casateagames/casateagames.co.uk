@@ -1809,3 +1809,12 @@
   }
   .sheep-duo .sheep-done { justify-content: center; }
 }
+
+/* Phones and tablets: the counter is one column, so keep the line and
+   buttons underneath the sheep rather than wrapping into a second column */
+@media (max-width: 860px) {
+  .sheep-counter { flex-wrap: nowrap; align-items: center; }
+  .sheep-counter > * { flex: none; }
+  .sheep-line,
+  .sheep-done { width: 100%; }
+}
