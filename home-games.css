@@ -1544,3 +1544,185 @@
   font-weight: 800;
   color: #fff4d6;
 }
+
+/* =========================================================
+   PHONES ONLY (768px and under): livelier layout
+   Desktop is untouched by everything below.
+   ========================================================= */
+.larry-line,
+.swipe-dots { display: none; }
+.story-v2 .polaroid:nth-child(4) { transform: rotate(-3deg); } /* Larry (after the hidden phone line) */
+
+@media (max-width: 768px) {
+  /* ---- First screen: picture first, pills for stats ---- */
+  .hero {
+    padding: 5.5rem 1.25rem 2.25rem;
+    background: linear-gradient(160deg, rgba(83, 199, 198, 0.3), rgba(246, 214, 166, 0.6)), var(--cream);
+  }
+  .hero-content { gap: 0; }
+  .hero-visual { order: -1; margin: 0 0 0.75rem; }
+  .hero .hero-box img { max-width: 190px; }
+  .hero-text h1 { font-size: clamp(1.9rem, 8.4vw, 2.3rem); line-height: 1.08; margin-bottom: 0.75rem; }
+  .hero-subtext { font-size: 1.05rem; margin-bottom: 1.25rem; }
+  .cta-buttons { flex-direction: column; align-items: center; gap: 0.6rem; }
+  .hero .btn-secondary {
+    display: inline-block;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0.35rem;
+    font-size: 1rem;
+    text-decoration: underline;
+    color: var(--ink);
+  }
+  .hero .btn-secondary::after { content: " \2193"; }
+  .quick-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.4rem;
+  }
+  .stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  }
+  .stat-number { display: inline; font-size: 1rem; margin: 0; }
+  .stat-text { font-size: 0.82rem; opacity: 0.9; }
+  .stat-more { display: none; }
+
+  /* ---- Blue-to-beige gradient behind Our Games and Join ---- */
+  .games,
+  .signup {
+    background: linear-gradient(160deg, rgba(83, 199, 198, 0.28), rgba(246, 214, 166, 0.6)), var(--cream);
+  }
+  .signup { border-radius: 0; }
+
+  /* ---- Still brewing: one swipe row ---- */
+  .brewing { min-width: 0; max-width: 100%; }
+  .brewing-grid {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.9rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.5rem 1.25rem 1rem;
+    margin: 0 -1.25rem;
+    scrollbar-width: none;
+  }
+  .brewing-grid::-webkit-scrollbar { display: none; }
+  .brew-card,
+  .brew-card:nth-child(2),
+  .brew-card:nth-child(3) {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+    transform: none;
+  }
+  .swipe-dots { display: flex; justify-content: center; gap: 6px; margin-top: 0.25rem; }
+  .swipe-dots i { width: 7px; height: 7px; border-radius: 9px; background: #d6cfc0; transition: width 0.25s, background 0.25s; }
+  .swipe-dots i.on { width: 18px; background: var(--coral); }
+
+  /* ---- The team: Matt and Abby on the line, Larry underneath ---- */
+  .line-string { display: block; height: 54px; }
+  .story-v2 .founders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.3rem;
+    padding-top: 30px;
+  }
+  .story-v2 .polaroid { padding: 0.6rem 0.6rem 1rem; }
+  .story-v2 .polaroid:nth-child(1) { transform: rotate(-2deg); }
+  .story-v2 .polaroid:nth-child(2) { transform: rotate(2deg); margin-top: 0; }
+  .story-v2 .polaroid-name { font-size: 1.05rem; }
+  .story-v2 .polaroid-role { font-size: 0.85rem; }
+  .story-v2 .polaroid-bio { font-size: 0.78rem; }
+  .larry-line {
+    display: block;
+    grid-column: 1 / -1;
+    height: 34px;
+    margin: 1.4rem 14% 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'%3E%3Cpath d='M0 3 Q100 34 200 3' fill='none' stroke='%231a1a1a' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  .story-v2 .polaroid:nth-child(4) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 58%;
+    margin-top: -14px;
+    transform: rotate(-2deg);
+  }
+  .larry-sticker { right: -16px; top: 46%; }
+  /* Square photos on phones so the polaroids aren't so tall */
+  .story-v2 .polaroid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  /* ---- Join perks: slim rows, all visible ---- */
+  .perks { grid-template-columns: 1fr; gap: 0.7rem; }
+  .perk,
+  .perk-sheep,
+  .perk-swn {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    grid-template-areas: "icon title" "icon sub";
+    column-gap: 0.8rem;
+    text-align: left;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    transform: none;
+  }
+  .perk-icon { grid-area: icon; margin: 0; font-size: 1.6rem; text-align: center; }
+  .perk-text { grid-area: title; }
+  .perk-sub { grid-area: sub; margin: 0.1rem 0 0; }
+}
+
+/* ---- Phones: things come to life as they scroll into view ----
+   Only when JS is running (html.anim-on) and motion is allowed. */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .anim-on .quick-stats .stat { opacity: 0; transform: scale(0.6); }
+  .anim-on .quick-stats.in-view .stat { animation: pop-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+  .anim-on .quick-stats.in-view .stat:nth-child(2) { animation-delay: 0.12s; }
+  .anim-on .quick-stats.in-view .stat:nth-child(3) { animation-delay: 0.24s; }
+
+  .anim-on .brew-card { opacity: 0; transform: translateY(36px) rotate(-6deg); }
+  .anim-on .brew-card.in-view { animation: tilt-in 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) forwards; }
+  .anim-on .brew-card.in-view:nth-child(2) { animation-delay: 0.15s; }
+  .anim-on .brew-card.in-view:nth-child(3) { animation-delay: 0.3s; }
+  .anim-on .brew-meter i.on {
+    background: linear-gradient(var(--teal), var(--teal)) left / 0% 100% no-repeat, #eee8dc;
+    transition: background-size 0.8s ease-out 0.5s;
+  }
+  .anim-on .brew-meter i.on + i.on { transition-delay: 0.85s; }
+  .anim-on .brew-card.in-view .brew-meter i.on { background-size: 100% 100%; }
+
+  .anim-on .receipt { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+  .anim-on .receipt.in-view { animation: print-out 1.6s steps(14, end) forwards; }
+
+  .anim-on .story-v2 .polaroid.in-view,
+  .anim-on .story-v2 .polaroid.wobble { animation: peg-swing 1.6s ease-out; transform-origin: 50% -22px; }
+  .anim-on .story-v2 .polaroid:nth-child(2).in-view { animation-delay: 0.15s; }
+  .anim-on .story-v2 .polaroid:nth-child(4).in-view { animation-delay: 0.3s; }
+
+  .anim-on .perk { opacity: 0; transform: translateX(-24px); }
+  .anim-on .perk.in-view { animation: slide-in 0.5s ease-out forwards; }
+}
+@keyframes pop-in { to { opacity: 1; transform: scale(1); } }
+@keyframes tilt-in { to { opacity: 1; transform: none; } }
+@keyframes print-out {
+  from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+  to { clip-path: polygon(0 0, 100% 0, 100% calc(100% + 16px), 0 calc(100% + 16px)); }
+}
+@keyframes slide-in { to { opacity: 1; transform: none; } }
+@keyframes peg-swing {
+  0% { rotate: 0deg; }
+  20% { rotate: 7deg; }
+  45% { rotate: -5deg; }
+  70% { rotate: 2.5deg; }
+  100% { rotate: 0deg; }
+}

@@ -259,3 +259,59 @@
       });
   });
 })();
+
+// ---------- 6. Phones: bring things to life as they scroll into view ----------
+(function () {
+  // The styles only apply at phone width, so this is safe to run on any screen
+  // (and still works if the window is resized to phone size later).
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (calm.matches || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("anim-on");
+  var targets = document.querySelectorAll(
+    ".quick-stats, .brewing-grid, .story-top, .story-v2 .polaroid, .perk"
+  );
+  var io = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          // The receipt starts clipped away, so we watch its block instead
+          var el = e.target;
+          if (el.classList.contains("story-top")) el = el.querySelector(".receipt");
+          if (el && el.classList.contains("brewing-grid")) {
+            // the whole swipe row comes in together, so the peeking card shows too
+            Array.prototype.forEach.call(el.children, function (c) { c.classList.add("in-view"); });
+          } else if (el) {
+            el.classList.add("in-view");
+          }
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.35 }
+  );
+  targets.forEach(function (t) { io.observe(t); });
+  // Tap a polaroid to give it a wobble
+  document.querySelectorAll(".story-v2 .polaroid").forEach(function (p) {
+    p.addEventListener("click", function () {
+      p.classList.remove("in-view", "wobble");
+      void p.offsetWidth;
+      p.classList.add("wobble");
+    });
+    p.addEventListener("animationend", function () { p.classList.remove("wobble"); });
+  });
+})();
+
+// ---------- 7. Still brewing swipe row: dots follow the swipe ----------
+(function () {
+  var row = document.querySelector(".brewing-grid");
+  var dots = document.querySelectorAll(".swipe-dots i");
+  if (!row || !dots.length) return;
+  row.addEventListener("scroll", function () {
+    var cards = row.children, mid = row.scrollLeft + row.clientWidth / 2, best = 0, bestD = 1e9;
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i], d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    dots.forEach(function (d, i) { d.classList.toggle("on", i === best); });
+  }, { passive: true });
+})();
