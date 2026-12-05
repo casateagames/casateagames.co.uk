@@ -241,3 +241,15 @@
   white-space: nowrap;
 }
 .fest-banner[hidden] { display: none; }
+
+/* ---- Centring the box pictures ----
+   The Say What Now?! box picture has extra see-through space on its right,
+   so nudge it right to look centred. */
+.gcard-swn .gcard-top img { transform: translateX(6%) rotate(-3deg); }
+.gcard-swn:hover .gcard-top img { transform: translateX(6%) rotate(0deg) translateY(-6px); }
+/* Bundle: spread the two boxes evenly either side of the middle */
+.bundle-boxes img:first-child { left: 8%; }
+.bundle-boxes img:last-child { left: 57%; }
+@media (max-width: 768px) {
+  .gcard-swn .gcard-top img { max-width: 70%; }
+}
