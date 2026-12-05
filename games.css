@@ -92,19 +92,6 @@
 .gcard-swn .btn-secondary { border-color: #2a1745; color: #2a1745; background: transparent; }
 .gcard-swn .gcard-more { color: #7a22b8; }
 
-.gcard-cards { display: flex; justify-content: center; margin: 0.25rem 0 0.4rem; }
-.gcard-cards img {
-  width: 26%;
-  max-width: 120px;
-  height: auto;
-  margin: 0 -2%;
-  filter: drop-shadow(0 8px 12px rgba(42, 23, 69, 0.25));
-  transform: rotate(-7deg);
-}
-.gcard-cards img:nth-child(2) { transform: translateY(-8px); }
-.gcard-cards img:nth-child(3) { transform: rotate(7deg); }
-.gcard-body > p.gcard-cards-cap { text-align: center; font-weight: 900; color: #7a22b8; font-size: 1rem; }
-
 /* InSheepnia colours */
 .gcard-sheep .gcard-top {
   background: radial-gradient(circle at 80% 20%, rgba(255, 244, 214, 0.3), transparent 30%), #1b2f6b;
