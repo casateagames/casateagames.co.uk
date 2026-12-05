@@ -18,13 +18,17 @@
     />
     <meta
       property="og:description"
-      content="Indie table-top games with heart. Say What Now?!, the word-party game where pronunciation beats spelling, is available now."
+      content="Indie board games with heart. Say What Now?!, the word game where pronunciation beats spelling, is out now. InSheepnia, the counting-sheep card game, launches 19 December."
     />
     <meta
       property="og:image"
-      content="https://casateagames.co.uk/assets/games/casa-tea-games-share.jpg"
+      content="https://casateagames.co.uk/assets/share/share-both.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Say What Now?! and InSheepnia game boxes" />
+    <meta name="twitter:image" content="https://casateagames.co.uk/assets/share/share-both.jpg" />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link
       rel="preload"
@@ -73,8 +77,7 @@
           ☰
         </button>
         <div class="nav-links" id="navLinks">
-          <a href="#games">Games</a>
-          <a href="shop.html">Shop</a>
+          <a href="games.html">Shop</a>
           <a href="#about">About</a>
           <!-- Add an Events link here (and a section with id="conventions") before the next convention -->
           <a href="#updates">Updates</a>
@@ -96,6 +99,21 @@
     <script>
       (function () {
         var b = document.querySelector(".xmas-banner");
+        if (b && new Date() >= new Date(b.getAttribute("data-until") + "T00:00:00")) b.hidden = true;
+      })();
+    </script>
+    <!-- Festival banner. Hides itself from the date in data-until (the day after the festival).
+         STAND: when you know your stand number, add it after "12-5pm", e.g. &middot; Stand 14 -->
+    <div class="fest-banner" data-until="2026-12-21">
+      <p>
+        <span aria-hidden="true">&#128017;</span> Come and play with us at the
+        <strong>Geek Fayre at Manchester Board Game Festival</strong>,
+        Sat 19 &amp; Sun 20 December, 12-5pm. InSheepnia launches there!
+      </p>
+    </div>
+    <script>
+      (function () {
+        var b = document.querySelector(".fest-banner");
         if (b && new Date() >= new Date(b.getAttribute("data-until") + "T00:00:00")) b.hidden = true;
       })();
     </script>
@@ -168,7 +186,7 @@
                 <span class="meta-item">£20, UK delivery included</span>
               </div>
               <p class="game-desc">
-                Mix sound cards into words and get creative with how you say
+                Build words from sound cards, then get creative with how you say
                 them. Put on an accent, stretch a vowel, mumble the bit you're
                 not sure about. If it sounds right, it counts.
               </p>
@@ -187,6 +205,21 @@
                 decoding="async"
               />
             </div>
+
+            <!-- How-to-play video (click to play, never autoplays) -->
+            <figure class="game-row-extra swn-video">
+              <video
+                controls
+                playsinline
+                preload="none"
+                controlslist="nodownload"
+                poster="assets/say-what-now/say-what-now-how-to-play-poster.webp"
+                aria-describedby="swnVideoNote"
+              >
+                <source src="assets/say-what-now/say-what-now-how-to-play.mp4" type="video/mp4" />
+              </video>
+              <figcaption id="swnVideoNote">Watch how a round works (sound on).</figcaption>
+            </figure>
 
             <!-- Try a round. home-games.js deals the cards; without JS the panel stays hidden. -->
             <div class="game-row-extra swn-demo" id="swnDemo" hidden>

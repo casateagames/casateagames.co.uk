@@ -1726,3 +1726,43 @@
   70% { rotate: 2.5deg; }
   100% { rotate: 0deg; }
 }
+
+/* ---------- Festival banner (Geek Fayre at MBGF) ---------- */
+.fest-banner {
+  background: #12224f;
+  color: #fff4d6;
+  border-bottom: 3px solid #ffd54a;
+  text-align: center;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.fest-banner p { margin: 0; }
+.fest-banner strong { color: #ffd54a; }
+.fest-banner a {
+  display: inline-block;
+  margin-left: 0.4rem;
+  color: #1ec8e0;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.fest-banner[hidden] { display: none; }
+
+/* ---------- SAY WHAT NOW?! ROW: how-to-play video ---------- */
+.swn-video { margin: 0 auto; width: 100%; max-width: 760px; }
+.swn-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  background: #ffc531;
+  border: 3px solid #2a1745;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+}
+.swn-video figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-weight: 800;
+}

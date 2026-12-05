@@ -1,0 +1,256 @@
+/* =========================================================
+   OUR GAMES page (games.html)
+   ========================================================= */
+.games-page main { padding-bottom: 4rem; }
+.nowrap { white-space: nowrap; }
+
+.games-head {
+  text-align: center;
+  padding: 7rem 1.5rem 3.5rem;
+  background: linear-gradient(160deg, rgba(83, 199, 198, 0.3), rgba(246, 214, 166, 0.6)), var(--cream);
+}
+.games-head h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 1000; }
+.games-head p { margin: 0.6rem auto 0; max-width: 560px; font-size: 1.15rem; opacity: 0.8; }
+
+/* ---- Game cards ---- */
+.games-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  max-width: 1120px;
+  margin: -1rem auto 0;
+  padding: 0 1.5rem;
+}
+.gcard {
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+.gcard-top {
+  position: relative;
+  height: 300px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.75rem;
+}
+.gcard-top img {
+  max-height: 260px;
+  max-width: 78%;
+  width: auto;
+  height: auto;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.35));
+  transform: rotate(-3deg);
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.gcard:hover .gcard-top img { transform: rotate(0deg) translateY(-6px); }
+.gcard-status {
+  z-index: 2;
+  position: absolute;
+  left: 1.3rem;
+  top: 1.2rem;
+  font-weight: 1000;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+}
+.gcard-price {
+  z-index: 2;
+  position: absolute;
+  right: 1.3rem;
+  top: 1rem;
+  font-weight: 1000;
+  font-size: 1.9rem;
+  line-height: 1;
+  padding: 0.45rem 0.8rem;
+  border-radius: 16px;
+  transform: rotate(4deg);
+  text-align: center;
+}
+.gcard-price small { display: block; font-size: 0.62rem; font-weight: 900; margin-top: 0.2rem; }
+.gcard-body { padding: 1.5rem 1.75rem 1.75rem; flex: 1; display: flex; flex-direction: column; }
+.gcard h2 { margin: 0; font-size: 2.1rem; font-weight: 1000; line-height: 1.1; }
+.gcard-facts { list-style: none; padding: 0; margin: 0.75rem 0 1rem; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 0.45rem; }
+.gcard-facts li { font-weight: 800; font-size: 0.85rem; border-radius: 999px; padding: 0.35rem 0.8rem; }
+.gcard-body > p { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.55; }
+.gcard-xmas { font-weight: 900; color: var(--coral); font-size: 0.95rem; }
+.gcard-xmas[hidden] { display: none; }
+.gcard-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+.gcard-more { align-self: flex-start; margin: 0 0 1rem; font-weight: 900; font-size: 0.95rem; }
+.gcard-facts abbr { text-decoration: none; cursor: help; }
+.btn-soon { opacity: 0.75; cursor: default; pointer-events: none; }
+
+/* Say What Now?! colours */
+.gcard-swn .gcard-top { background: #ffc531; }
+.gcard-swn .gcard-body { background: #fff6df; color: #2a1745; }
+.gcard-swn .gcard-status { background: #2a1745; color: #ffc531; }
+.gcard-swn .gcard-price { background: #fff; color: #2a1745; box-shadow: 0 5px 0 #2a1745; }
+.gcard-swn .gcard-facts li { background: #ffc531; color: #2a1745; }
+.gcard-swn .btn-primary { background: #2a1745; color: #fff; }
+.gcard-swn .btn-secondary { border-color: #2a1745; color: #2a1745; background: transparent; }
+.gcard-swn .gcard-more { color: #7a22b8; }
+
+.gcard-cards { display: flex; justify-content: center; margin: 0.25rem 0 0.4rem; }
+.gcard-cards img {
+  width: 26%;
+  max-width: 120px;
+  height: auto;
+  margin: 0 -2%;
+  filter: drop-shadow(0 8px 12px rgba(42, 23, 69, 0.25));
+  transform: rotate(-7deg);
+}
+.gcard-cards img:nth-child(2) { transform: translateY(-8px); }
+.gcard-cards img:nth-child(3) { transform: rotate(7deg); }
+.gcard-body > p.gcard-cards-cap { text-align: center; font-weight: 900; color: #7a22b8; font-size: 1rem; }
+
+/* InSheepnia colours */
+.gcard-sheep .gcard-top {
+  background: radial-gradient(circle at 80% 20%, rgba(255, 244, 214, 0.3), transparent 30%), #1b2f6b;
+}
+.gcard-sheep .gcard-body { background: #12224f; color: #fff4d6; }
+.gcard-sheep h2 { color: #1ec8e0; }
+.gcard-sheep h2 span { color: #fff; }
+.gcard-sheep .gcard-status { background: #ffd54a; color: #12224f; }
+.gcard-sheep .gcard-price { background: #1ec8e0; color: #12224f; box-shadow: 0 5px 0 #0c1840; }
+.gcard-sheep .gcard-facts li { background: #1b2f6b; color: #ffd54a; }
+.gcard-sheep .btn-primary { background: #ffd54a; color: #12224f; }
+.gcard-sheep .btn-secondary { border-color: #fff4d6; color: #fff4d6; background: transparent; }
+.gcard-sheep .gcard-more { color: #1ec8e0; }
+.gcard-video { margin: 0 0 1.1rem; }
+.gcard-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  border: 2px solid #ffd54a;
+  background: #1b2f6b;
+}
+.gcard-video figcaption { margin-top: 0.45rem; font-size: 0.85rem; font-weight: 800; opacity: 0.85; text-align: center; }
+
+/* ---- Bundle ---- */
+.bundle {
+  max-width: 1120px;
+  margin: 2.5rem auto 0;
+  padding: 2rem 2.25rem;
+  box-sizing: border-box;
+  width: calc(100% - 3rem);
+  border-radius: 30px;
+  background: linear-gradient(110deg, #ffc531 0%, #ffc531 38%, #1b2f6b 62%, #1b2f6b 100%);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2rem;
+  align-items: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+.bundle-boxes { position: relative; height: 230px; }
+.bundle-boxes img { position: absolute; height: auto; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.35)); }
+.bundle-boxes img:first-child { width: 62%; left: 0; top: 40px; transform: rotate(-6deg); }
+.bundle-boxes img:last-child { width: 34%; left: 52%; top: 0; transform: rotate(6deg); }
+.bundle-text {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  padding: 1.5rem 1.6rem;
+  color: var(--ink);
+}
+.bundle-tag {
+  display: inline-block;
+  background: var(--coral);
+  color: #fff;
+  font-weight: 1000;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.85rem;
+  transform: rotate(-2deg);
+}
+.bundle-text h2 { margin: 0.6rem 0 0.4rem; font-size: 1.9rem; font-weight: 1000; }
+.bundle-text p { margin: 0 0 1.1rem; font-size: 1.05rem; line-height: 1.55; }
+
+/* ---- Delivery and payment ---- */
+.games-assure {
+  max-width: 1120px;
+  margin: 2.5rem auto 0;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.games-assure div {
+  background: #fff;
+  border-radius: 22px;
+  padding: 1.2rem 1.3rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.games-assure b { display: block; font-size: 1.1rem; margin: 0.3rem 0 0.2rem; }
+.games-assure div > span:last-child { opacity: 0.75; font-size: 0.95rem; }
+
+/* ---- Phones ---- */
+@media (max-width: 860px) {
+  .games-cards { grid-template-columns: 1fr; gap: 1.25rem; padding: 0 1rem; }
+  .gcard-top { height: 230px; }
+  .gcard-top img { max-height: 200px; }
+  .gcard-price { font-size: 1.5rem; }
+  .gcard h2 { font-size: 1.8rem; }
+  .gcard-body { padding: 1.25rem 1.25rem 1.5rem; }
+  .bundle {
+    grid-template-columns: 1fr;
+    width: calc(100% - 2rem);
+    padding: 1.25rem;
+    background: linear-gradient(180deg, #ffc531 0%, #ffc531 30%, #1b2f6b 70%);
+  }
+  .bundle-boxes { height: 190px; max-width: 320px; width: 100%; margin: 0 auto; }
+  .games-assure { grid-template-columns: 1fr; padding: 0 1rem; }
+}
+@media (max-width: 768px) {
+  .games-head { padding: 5.5rem 1.25rem 2.5rem; }
+  /* price sticker drops to the bottom corner so it doesn't bump the status pill */
+  .gcard-price { top: auto; bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gcard-top img { transition: none; }
+}
+
+/* Card buttons: always two side by side, same width, in both cards */
+.gcard-btns { flex-wrap: nowrap; }
+.gcard-btns .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
+}
+/* The "Hear the moment" link sits just above the InSheepnia buttons,
+   level with the Christmas line on Say What Now?! */
+.gcard-sheep .gcard-more { margin-top: auto; }
+.gcard-sheep .gcard-btns { margin-top: 0; }
+@media (max-width: 420px) {
+  .gcard-btns .btn { padding-left: 0.45rem; padding-right: 0.45rem; font-size: 0.9rem; }
+}
+@media (max-width: 370px) {
+  .gcard-btns .btn { font-size: 0.82rem; padding-left: 0.35rem; padding-right: 0.35rem; }
+}
+
+/* ---------- Festival banner (Geek Fayre at MBGF) ---------- */
+.fest-banner {
+  background: #12224f;
+  color: #fff4d6;
+  border-bottom: 3px solid #ffd54a;
+  text-align: center;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.fest-banner p { margin: 0; }
+.fest-banner strong { color: #ffd54a; }
+.fest-banner a {
+  display: inline-block;
+  margin-left: 0.4rem;
+  color: #1ec8e0;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.fest-banner[hidden] { display: none; }

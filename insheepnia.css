@@ -604,3 +604,11 @@
   color: var(--moon, #fff4d6);
   opacity: 0.9;
 }
+
+/* Jump bar: the "Video" pill stands out from the others */
+.insheepnia .jump-bar a.jump-video {
+  background: var(--star);
+  border-color: var(--star);
+  color: var(--night-deep);
+}
+.insheepnia .jump-bar a.jump-video:hover { filter: brightness(1.08); }

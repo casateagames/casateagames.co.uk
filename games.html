@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Games • Casa Tea Games</title>
+    <meta
+      name="description"
+      content="Our games: Say What Now?! and InSheepnia. Prices, UK delivery, how to play, and a bundle of both."
+    />
+    <link rel="canonical" href="https://casateagames.co.uk/games" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://casateagames.co.uk/games" />
+    <meta property="og:title" content="Our Games • Casa Tea Games" />
+    <meta
+      property="og:description"
+      content="Say What Now?! and InSheepnia: small games with big personalities."
+    />
+    <meta
+      property="og:image"
+      content="https://casateagames.co.uk/assets/share/share-both.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Say What Now?! and InSheepnia game boxes" />
+    <meta name="twitter:image" content="https://casateagames.co.uk/assets/share/share-both.jpg" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link
+      rel="preload"
+      href="assets/fonts/nunito-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="games.css" />
+  </head>
+  <body id="top" class="games-page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <nav aria-label="Main">
+      <div class="nav-content">
+        <a href="index.html" class="logo">
+          <img src="assets/logo.png" alt="" />
+          Casa Tea Games<span class="tm">&reg;</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          onclick="toggleMenu()"
+          aria-label="Menu"
+          aria-controls="navLinks"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <div class="nav-links" id="navLinks">
+          <a href="games.html" aria-current="page">Shop</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#updates">Updates</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="index.html#join">Join Us</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Christmas banner. Hides itself after the date in data-until (the day after the last order date).
+         Change the date and text each year. -->
+    <div class="xmas-banner" data-until="2026-12-12">
+      <p>
+        <span aria-hidden="true">🎄</span> Buying for Christmas? Order by
+        <strong>Friday 11 December</strong> for UK delivery in time.
+      </p>
+    </div>
+    <script>
+      (function () {
+        var b = document.querySelector(".xmas-banner");
+        if (b && new Date() >= new Date(b.getAttribute("data-until") + "T00:00:00")) b.hidden = true;
+      })();
+    </script>
+    <!-- Festival banner. Hides itself from the date in data-until (the day after the festival).
+         STAND: when you know your stand number, add it after "12-5pm", e.g. &middot; Stand 14 -->
+    <div class="fest-banner" data-until="2026-12-21">
+      <p>
+        <span aria-hidden="true">&#128017;</span> Come and play with us at the
+        <strong>Geek Fayre at Manchester Board Game Festival</strong>,
+        Sat 19 &amp; Sun 20 December, 12-5pm. InSheepnia launches there!
+      </p>
+    </div>
+    <script>
+      (function () {
+        var b = document.querySelector(".fest-banner");
+        if (b && new Date() >= new Date(b.getAttribute("data-until") + "T00:00:00")) b.hidden = true;
+      })();
+    </script>
+
+    <main id="main">
+      <header class="games-head">
+        <h1>Our Games</h1>
+        <p>
+          Small games with big personalities. Pick one for game night, or one
+          for the person who's impossible to buy for.
+        </p>
+      </header>
+
+      <section class="games-cards" aria-label="Our games">
+        <!-- Say What Now?! -->
+        <article class="gcard gcard-swn" aria-labelledby="g-swn">
+          <div class="gcard-top">
+            <span class="gcard-status">Available now</span>
+            <span class="gcard-price">&pound;20<small>UK delivery included</small></span>
+            <img src="assets/games/say-what-now-box-front.webp" alt="The Say What Now?! box" width="800" height="494" />
+          </div>
+          <div class="gcard-body">
+            <h2 id="g-swn">Say What <span class="nowrap">Now?!<span class="tm">&reg;</span></span></h2>
+            <ul class="gcard-facts">
+              <li>3-6 players</li><li>30-45 mins</li><li>Ages 12+</li><li>UK delivery included</li>
+            </ul>
+            <p>
+              Build words from sound cards, then get creative with how you say
+              them. Put on an accent, stretch a vowel, mumble the bit you're not
+              sure about. If it sounds right, it counts.
+            </p>
+            <figure class="gcard-video">
+              <video controls playsinline preload="none" controlslist="nodownload"
+                poster="assets/say-what-now/say-what-now-how-to-play-poster.webp"
+                aria-label="Say What Now?!: how to play in a minute and a half">
+                <source src="assets/say-what-now/say-what-now-how-to-play.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Watch how a round works (sound on).</figcaption>
+            </figure>
+            <p class="gcard-xmas" data-until="2026-12-12">
+              <span aria-hidden="true">🎄</span> Order by Friday 11 December for Christmas delivery
+            </p>
+            <div class="gcard-btns">
+              <a class="btn btn-primary" href="https://buy.stripe.com/28E7sM7Fb9fFguo1QL1gs01" rel="noopener">Buy it now &middot; &pound;20</a>
+              <a class="btn btn-secondary" href="say-what-now.html">How to play</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- InSheepnia -->
+        <article class="gcard gcard-sheep" aria-labelledby="g-sheep">
+          <div class="gcard-top">
+            <span class="gcard-status">Coming 19 December</span>
+            <span class="gcard-price">&pound;18<small>UK delivery included</small></span>
+            <img src="assets/games/insheepnia-box.webp" alt="The InSheepnia box" width="738" height="992" />
+          </div>
+          <div class="gcard-body">
+            <h2 id="g-sheep">In<span>Sheep</span>nia</h2>
+            <ul class="gcard-facts">
+              <li>2-8 players</li><li>10-15 mins</li><li>Ages 8+</li><li><abbr title="Manchester Board Game Festival">&pound;15 at MBGF</abbr></li>
+            </ul>
+            <p>
+              It's 3am and you're wide awake. Count your sheep, steal theirs,
+              and hit your secret number exactly to fall asleep first.
+            </p>
+            <figure class="gcard-video">
+              <video controls playsinline preload="none" controlslist="nodownload"
+                poster="assets/insheepnia/insheepnia-how-to-play-poster.webp"
+                aria-label="InSheepnia: a whole game in one minute">
+                <source src="assets/insheepnia/insheepnia-how-to-play.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Watch a whole game in one minute (sound on).</figcaption>
+            </figure>
+            <a class="gcard-more" href="index.html#join">Hear the moment it's out &rarr;</a>
+            <div class="gcard-btns">
+              <!-- STRIPE: when the InSheepnia payment link is ready, swap this span for:
+                   <a class="btn btn-primary" href="YOUR-STRIPE-LINK" rel="noopener">Buy it now &middot; &pound;18</a> -->
+              <span class="btn btn-primary btn-soon">Out 19 December</span>
+              <a class="btn btn-secondary" href="insheepnia.html">How to play</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Bundle -->
+      <section class="bundle" aria-labelledby="g-bundle">
+        <div class="bundle-boxes" aria-hidden="true">
+          <img src="assets/games/say-what-now-box-front.webp" alt="" width="800" height="494" loading="lazy" decoding="async" />
+          <img src="assets/games/insheepnia-box.webp" alt="" width="738" height="992" loading="lazy" decoding="async" />
+        </div>
+        <div class="bundle-text">
+          <span class="bundle-tag">Save &pound;4</span>
+          <h2 id="g-bundle">Both games, one parcel</h2>
+          <p>
+            Say What Now?! and InSheepnia together for <strong>&pound;34</strong>,
+            UK delivery included. Twice the game nights, one lot of postage.
+          </p>
+          <!-- STRIPE: when the bundle payment link is ready, swap this span for:
+               <a class="btn btn-primary" href="YOUR-STRIPE-LINK" rel="noopener">Buy the bundle &middot; &pound;34</a> -->
+          <span class="btn btn-primary btn-soon">Available from 19 December</span>
+        </div>
+      </section>
+
+      <section class="games-assure" aria-label="Delivery and payment">
+        <div><span aria-hidden="true">🚚</span><b>UK delivery included</b><span>Straight from us, no middleman.</span></div>
+        <div><span aria-hidden="true">🎄</span><b>Christmas cut-off</b><span>Say What Now?!: order by Friday 11 December.</span></div>
+        <div><span aria-hidden="true">🔒</span><b>Secure checkout</b><span>Pay safely with Stripe.</span></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="social-links">
+          <a
+            href="https://www.instagram.com/casateagames/"
+            target="_blank"
+            rel="noopener"
+            class="social-link"
+            >Instagram</a
+          >
+          <a
+            href="https://www.tiktok.com/@casateagames"
+            target="_blank"
+            rel="noopener"
+            class="social-link"
+            >TikTok</a
+          >
+          <a
+            href="mailto:hello@casateagames.co.uk"
+            onclick="openContactModal(event)"
+            class="social-link"
+            >Contact us</a
+          >
+        </div>
+        <p class="footer-tagline">
+          Making games with heart (and room for house rules) since that tapas
+          lunch
+        </p>
+        <p class="footer-copy">
+          © 2025–<span data-year>2026</span> Casa Tea Games Ltd. All rights
+          reserved. Casa Tea Games&reg; and Say What Now?!&reg; are registered
+          trade marks of Casa Tea Games Ltd.
+        </p>
+        <p class="footer-company">
+          Casa Tea Games Ltd is registered in England and Wales, company number
+          16656002. Registered office: Unit A, 82 James Carter Road, Mildenhall,
+          IP28 7DE, United Kingdom. Email:
+          <a href="mailto:hello@casateagames.co.uk">hello@casateagames.co.uk</a>
+        </p>
+        <p class="footer-links">
+          <a href="terms.html">Terms and conditions</a>
+          <a href="privacy.html">Privacy policy</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="contact-modal" id="contactModal">
+      <div class="contact-modal-overlay" onclick="closeContactModal()"></div>
+      <div
+        class="contact-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contactTitle"
+      >
+        <button
+          type="button"
+          class="contact-modal-close"
+          onclick="closeContactModal()"
+          aria-label="Close contact form"
+        >
+          ×
+        </button>
+
+        <div class="contact-modal-header">
+          <h2 id="contactTitle">Get in Touch!</h2>
+          <p>
+            Have a question? Want to playtest? Just want to say hi? We'd love to
+            hear from you!
+          </p>
+        </div>
+
+        <form
+          class="contact-form"
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          onsubmit="handleContactSubmit(event)"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p hidden>
+            <label>
+              Don't fill this out if you're human: <input name="bot-field" />
+            </label>
+          </p>
+
+          <div class="form-group">
+            <label for="contact-name">Your Name *</label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              placeholder="Larry is that you?"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Your Email *</label>
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject">What's this about?</label>
+            <select id="contact-subject" name="subject">
+              <option value="general">General Question</option>
+              <option value="playtest">Playtesting Interest</option>
+              <option value="order">Order / Purchase Question</option>
+              <option value="partnership">Partnership/Collaboration</option>
+              <option value="other">Something Else</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Your Message *</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="5"
+              placeholder="Tell us what's on your mind..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-error" role="alert"></p>
+          <p class="form-note">
+            We'll use your details to reply to you. See our
+            <a class="link-inherit" href="privacy.html">privacy policy</a>.
+          </p>
+        </form>
+
+        <div class="contact-success" id="contactSuccess">
+          <h3>Message Sent!</h3>
+          <p>
+            Thanks for reaching out! We'll get back to you soon (probably with
+            Larry's approval).
+          </p>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeContactModal()"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Hide the Christmas line on the Say What Now?! card after the order-by date
+      (function () {
+        var x = document.querySelector(".gcard-xmas");
+        if (x && new Date() >= new Date(x.getAttribute("data-until") + "T00:00:00")) x.hidden = true;
+      })();
+    </script>
+    <script>
+      /* Line the two game cards up: the facts pills and the blurb get the
+         same height in both cards, so the videos and buttons start level.
+         Only when the cards sit side by side. */
+      (function () {
+        var parts = [".gcard-facts", ".gcard-body > p:not([class])"];
+        function level() {
+          var cards = document.querySelectorAll(".games-cards .gcard");
+          if (cards.length < 2) return;
+          var side = cards[0].getBoundingClientRect().top === cards[1].getBoundingClientRect().top;
+          parts.forEach(function (sel) {
+            var els = [];
+            cards.forEach(function (c) { var e = c.querySelector(sel); if (e) { e.style.minHeight = ""; els.push(e); } });
+            if (!side) return;
+            var h = Math.max.apply(null, els.map(function (e) { return e.offsetHeight; }));
+            els.forEach(function (e) { e.style.minHeight = h + "px"; });
+          });
+        }
+        window.addEventListener("load", level);
+        window.addEventListener("resize", level);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(level);
+        level();
+      })();
+    </script>
+    <script src="protect-images.js" defer></script>
+  </body>
+</html>

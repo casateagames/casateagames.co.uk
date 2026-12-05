@@ -18,9 +18,13 @@
     />
     <meta
       property="og:image"
-      content="https://casateagames.co.uk/assets/games/insheepnia-share.jpg"
+      content="https://casateagames.co.uk/assets/share/share-insheepnia.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The InSheepnia logo with a sheep under the moon" />
+    <meta name="twitter:image" content="https://casateagames.co.uk/assets/share/share-insheepnia.jpg" />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link
       rel="preload"
@@ -53,8 +57,7 @@
           ☰
         </button>
         <div class="nav-links" id="navLinks">
-          <a href="index.html#games">Games</a>
-          <a href="shop.html">Shop</a>
+          <a href="games.html">Shop</a>
           <a href="index.html#about">About</a>
           <a href="index.html#updates">Updates</a>
           <a href="index.html#faq">FAQ</a>
@@ -69,7 +72,7 @@
         <div class="showcase-inner">
           <div>
             <div class="breadcrumb">
-              <a href="index.html">← Back to all games</a>
+              <a href="games.html">← Back to all games</a>
             </div>
             <h1 id="hero-title">
               <span class="hero-game">InSheepnia &middot; How to play</span>
@@ -113,6 +116,7 @@
       <div class="jump-bar" role="navigation" aria-label="On this page">
         <div class="jump-bar-inner">
           <a href="#how-to-play">How to play</a>
+          <a href="#video" class="jump-video"><span aria-hidden="true">&#9654;</span> Video</a>
           <a href="#cards">Card guide</a>
           <a href="#house-rules">House rules</a>
           <a href="#faq">FAQ</a>
@@ -337,7 +341,7 @@
                         <p><a href="#faq">More questions? See the FAQ.</a></p>
           </div>
 
-          <figure class="howto-video">
+          <figure class="howto-video" id="video">
             <video
               controls
               playsinline
