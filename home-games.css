@@ -1766,3 +1766,46 @@
   text-align: center;
   font-weight: 800;
 }
+
+/* ---------- InSheepnia: pick a card + sheep counter side by side ---------- */
+.sheep-duo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 861px) {
+  .sheep-duo {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+  /* If the card picker is hidden (no JavaScript), the counter takes the full width */
+  .sheep-duo:has(> .sheep-pick[hidden]) { grid-template-columns: 1fr; }
+
+  .sheep-duo .sheep-pick {
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+  .sheep-duo .sheep-pick-card { width: 140px; }
+  .sheep-duo .sheep-pick-text { flex: 1 1 auto; }
+  .sheep-duo .sheep-pick-text h4 { font-size: 1.35rem; }
+  .sheep-duo .sheep-quote { font-size: 1.45rem; }
+
+  .sheep-duo .sheep-counter {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: stretch;
+    text-align: center;
+    padding: 1.25rem 1.5rem;
+  }
+  .sheep-duo .sheep-counter > * { flex: none; }
+  .sheep-duo .sheep-count { min-width: 0; }
+  .sheep-duo .sheep-field {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+  .sheep-duo .sheep-done { justify-content: center; }
+}

@@ -300,36 +300,39 @@
               <figcaption id="sheepVideoNote">See a whole game in one minute (sound on).</figcaption>
             </figure>
 
-            <!-- Pick a card. home-games.js flips a random power card; without JS the panel stays hidden. -->
-            <div class="game-row-extra sheep-pick" id="sheepPick" hidden>
-              <div class="sheep-pick-card">
-                <img src="assets/insheepnia/cards/card-back.webp" alt="" width="460" height="641" aria-hidden="true" class="sheep-pick-back" />
-                <img src="assets/insheepnia/cards/card-back.webp" alt="A face-down InSheepnia card" width="460" height="641" id="sheepPickImg" class="sheep-pick-front" />
+            <!-- Pick a card and the sheep counter: side by side on desktop, stacked on phones -->
+            <div class="game-row-extra sheep-duo">
+              <!-- Pick a card. home-games.js flips a random power card; without JS the panel stays hidden. -->
+              <div class="sheep-pick" id="sheepPick" hidden>
+                <div class="sheep-pick-card">
+                  <img src="assets/insheepnia/cards/card-back.webp" alt="" width="460" height="641" aria-hidden="true" class="sheep-pick-back" />
+                  <img src="assets/insheepnia/cards/card-back.webp" alt="A face-down InSheepnia card" width="460" height="641" id="sheepPickImg" class="sheep-pick-front" />
+                </div>
+                <div class="sheep-pick-text">
+                  <h4>Pick a card, any card</h4>
+                  <p class="sheep-quote" id="sheepPickQuote" aria-live="polite">Go on. Nobody's looking.</p>
+                  <p class="sheep-does" id="sheepPickDoes"></p>
+                  <button type="button" class="btn btn-primary btn-small" id="sheepPickBtn">Pick a card</button>
+                  <p class="sheep-nudge" id="sheepPickNudge" hidden>
+                    Now imagine doing that to your friends.
+                    <a href="insheepnia.html#cards">See every card →</a>
+                  </p>
+                </div>
               </div>
-              <div class="sheep-pick-text">
-                <h4>Pick a card, any card</h4>
-                <p class="sheep-quote" id="sheepPickQuote" aria-live="polite">Go on. Nobody's looking.</p>
-                <p class="sheep-does" id="sheepPickDoes"></p>
-                <button type="button" class="btn btn-primary btn-small" id="sheepPickBtn">Pick a card</button>
-                <p class="sheep-nudge" id="sheepPickNudge" hidden>
-                  Now imagine doing that to your friends.
-                  <a href="insheepnia.html#cards">See every card →</a>
-                </p>
-              </div>
-            </div>
 
-            <div class="game-row-extra sheep-counter">
-              <span class="sheep-count" id="sheepCount" aria-hidden="true">1&hellip;</span>
-              <div class="sheep-field" aria-hidden="true">
-                <div class="sheep-grass"></div>
-                <svg class="sheep-fence" viewBox="0 0 84 80"><g stroke="#6b4a2e" stroke-width="7" stroke-linecap="round"><path d="M14 78V14"/><path d="M70 78V14"/><path d="M6 30H78"/><path d="M6 56H78"/></g></svg>
-                <svg class="sheep-jumper" viewBox="0 0 96 80"><g fill="#fff"><circle cx="30" cy="38" r="16"/><circle cx="48" cy="30" r="17"/><circle cx="64" cy="38" r="15"/><circle cx="40" cy="50" r="15"/><circle cx="58" cy="50" r="14"/></g><g stroke="#2b2b3a" stroke-width="5" stroke-linecap="round"><path d="M34 62v14"/><path d="M44 63v13"/><path d="M56 63v13"/><path d="M64 60v15"/></g><ellipse cx="80" cy="34" rx="12" ry="14" fill="#2b2b3a"/><path d="M75 33q3 3 6 0M82 33q2 2 4 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="70" cy="24" r="6" fill="#fff"/></svg>
-                <span class="sheep-zzz">z z z</span>
-              </div>
-              <p class="sheep-line" id="sheepLine" aria-live="polite">Can't sleep? Count along.</p>
-              <div class="sheep-done" id="sheepDone" hidden>
-                <a href="insheepnia.html" class="btn btn-primary">Play InSheepnia instead</a>
-                <button type="button" class="btn-recount" id="sheepRecount">Count again</button>
+              <div class="sheep-counter">
+                <span class="sheep-count" id="sheepCount" aria-hidden="true">1&hellip;</span>
+                <div class="sheep-field" aria-hidden="true">
+                  <div class="sheep-grass"></div>
+                  <svg class="sheep-fence" viewBox="0 0 84 80"><g stroke="#6b4a2e" stroke-width="7" stroke-linecap="round"><path d="M14 78V14"/><path d="M70 78V14"/><path d="M6 30H78"/><path d="M6 56H78"/></g></svg>
+                  <svg class="sheep-jumper" viewBox="0 0 96 80"><g fill="#fff"><circle cx="30" cy="38" r="16"/><circle cx="48" cy="30" r="17"/><circle cx="64" cy="38" r="15"/><circle cx="40" cy="50" r="15"/><circle cx="58" cy="50" r="14"/></g><g stroke="#2b2b3a" stroke-width="5" stroke-linecap="round"><path d="M34 62v14"/><path d="M44 63v13"/><path d="M56 63v13"/><path d="M64 60v15"/></g><ellipse cx="80" cy="34" rx="12" ry="14" fill="#2b2b3a"/><path d="M75 33q3 3 6 0M82 33q2 2 4 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="70" cy="24" r="6" fill="#fff"/></svg>
+                  <span class="sheep-zzz">z z z</span>
+                </div>
+                <p class="sheep-line" id="sheepLine" aria-live="polite">Can't sleep? Count along.</p>
+                <div class="sheep-done" id="sheepDone" hidden>
+                  <a href="insheepnia.html" class="btn btn-primary">Play InSheepnia instead</a>
+                  <button type="button" class="btn-recount" id="sheepRecount">Count again</button>
+                </div>
               </div>
             </div>
 
