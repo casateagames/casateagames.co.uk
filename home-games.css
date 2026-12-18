@@ -1527,12 +1527,12 @@
 /* =========================================================
    INSHEEPNIA ROW: the one-minute how-to-play video
    ========================================================= */
-.sheep-video { margin: 0 auto; width: 100%; max-width: 760px; }
+.sheep-video { margin: 0 auto; width: 100%; max-width: 360px; }
 .sheep-video video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
   border-radius: 22px;
   background: #12224f;
   border: 3px solid var(--star, #ffd54a);
@@ -1750,12 +1750,12 @@
 .fest-banner[hidden] { display: none; }
 
 /* ---------- SAY WHAT NOW?! ROW: how-to-play video ---------- */
-.swn-video { margin: 0 auto; width: 100%; max-width: 760px; }
+.swn-video { margin: 0 auto; width: 100%; max-width: 360px; }
 .swn-video video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
   border-radius: 22px;
   background: #ffc531;
   border: 3px solid #2a1745;

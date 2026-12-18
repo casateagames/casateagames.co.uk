@@ -65,20 +65,6 @@
       </div>
     </nav>
 
-    <!-- Christmas banner. Hides itself after the date in data-until (the day after the last order date).
-         Change the date and text each year. -->
-    <div class="xmas-banner" data-until="2026-12-12">
-      <p>
-        <span aria-hidden="true">🎄</span> Buying for Christmas? Order by
-        <strong>Friday 11 December</strong> for UK delivery in time.
-      </p>
-    </div>
-    <script>
-      (function () {
-        var b = document.querySelector(".xmas-banner");
-        if (b && new Date() >= new Date(b.getAttribute("data-until") + "T00:00:00")) b.hidden = true;
-      })();
-    </script>
     <!-- Festival banner. Hides itself from the date in data-until (the day after the festival).
          STAND: when you know your stand number, add it after "12-5pm", e.g. &middot; Stand 14 -->
     <div class="fest-banner" data-until="2026-12-21">
@@ -124,17 +110,14 @@
             </p>
             <figure class="gcard-video">
               <video controls playsinline preload="none" controlslist="nodownload"
-                poster="assets/say-what-now/say-what-now-how-to-play-poster.webp"
-                aria-label="Say What Now?!: how to play in a minute and a half">
-                <source src="assets/say-what-now/say-what-now-how-to-play.mp4" type="video/mp4" />
+                poster="assets/videos/swn-example-round-poster.webp"
+                aria-label="Say What Now?!: an example round">
+                <source src="assets/videos/swn-example-round.mp4" type="video/mp4" />
               </video>
-              <figcaption>Watch how a round works (sound on).</figcaption>
+              <figcaption>Watch an example round.</figcaption>
             </figure>
-            <p class="gcard-xmas" data-until="2026-12-12">
-              <span aria-hidden="true">🎄</span> Order by Friday 11 December for Christmas delivery
-            </p>
             <div class="gcard-btns">
-              <a class="btn btn-primary" href="https://buy.stripe.com/28E7sM7Fb9fFguo1QL1gs01" rel="noopener">Buy it now &middot; &pound;20</a>
+              <a class="btn btn-primary" href="shop.html">Buy it now &middot; &pound;20</a>
               <a class="btn btn-secondary" href="say-what-now.html">How to play</a>
             </div>
           </div>
@@ -143,7 +126,7 @@
         <!-- InSheepnia -->
         <article class="gcard gcard-sheep" aria-labelledby="g-sheep">
           <div class="gcard-top">
-            <span class="gcard-status">Coming 19 December</span>
+            <span class="gcard-status">Out now</span>
             <span class="gcard-price">&pound;18<small>UK delivery included</small></span>
             <img src="assets/games/insheepnia-box.webp" alt="The InSheepnia box" width="738" height="992" />
           </div>
@@ -158,17 +141,14 @@
             </p>
             <figure class="gcard-video">
               <video controls playsinline preload="none" controlslist="nodownload"
-                poster="assets/insheepnia/insheepnia-how-to-play-poster.webp"
-                aria-label="InSheepnia: a whole game in one minute">
-                <source src="assets/insheepnia/insheepnia-how-to-play.mp4" type="video/mp4" />
+                poster="assets/videos/insheepnia-example-game-poster.webp"
+                aria-label="InSheepnia: an example game">
+                <source src="assets/videos/insheepnia-example-game.mp4" type="video/mp4" />
               </video>
-              <figcaption>Watch a whole game in one minute (sound on).</figcaption>
+              <figcaption>Watch an example game.</figcaption>
             </figure>
-            <a class="gcard-more" href="index.html#join">Hear the moment it's out &rarr;</a>
             <div class="gcard-btns">
-              <!-- STRIPE: when the InSheepnia payment link is ready, swap this span for:
-                   <a class="btn btn-primary" href="YOUR-STRIPE-LINK" rel="noopener">Buy it now &middot; &pound;18</a> -->
-              <span class="btn btn-primary btn-soon">Out 19 December</span>
+              <a class="btn btn-primary" href="shop-insheepnia.html">Buy it now &middot; &pound;18</a>
               <a class="btn btn-secondary" href="insheepnia.html">How to play</a>
             </div>
           </div>
@@ -188,15 +168,13 @@
             Say What Now?! and InSheepnia together for <strong>&pound;34</strong>,
             UK delivery included. Twice the game nights, one lot of postage.
           </p>
-          <!-- STRIPE: when the bundle payment link is ready, swap this span for:
-               <a class="btn btn-primary" href="YOUR-STRIPE-LINK" rel="noopener">Buy the bundle &middot; &pound;34</a> -->
-          <span class="btn btn-primary btn-soon">Available from 19 December</span>
+          <a class="btn btn-primary" href="shop-bundle.html">Buy the bundle &middot; &pound;34</a>
         </div>
       </section>
 
       <section class="games-assure" aria-label="Delivery and payment">
         <div><span aria-hidden="true">🚚</span><b>UK delivery included</b><span>Straight from us, no middleman.</span></div>
-        <div><span aria-hidden="true">🎄</span><b>Christmas cut-off</b><span>Say What Now?!: order by Friday 11 December.</span></div>
+        <div><span aria-hidden="true">📦</span><b>Tracked post</b><span>Royal Mail Tracked 48, posted within 5 working days.</span></div>
         <div><span aria-hidden="true">🔒</span><b>Secure checkout</b><span>Pay safely with Stripe.</span></div>
       </section>
     </main>
@@ -360,13 +338,6 @@
     </div>
 
     <script src="script.js"></script>
-    <script>
-      // Hide the Christmas line on the Say What Now?! card after the order-by date
-      (function () {
-        var x = document.querySelector(".gcard-xmas");
-        if (x && new Date() >= new Date(x.getAttribute("data-until") + "T00:00:00")) x.hidden = true;
-      })();
-    </script>
     <script>
       /* Line the two game cards up: the facts pills and the blurb get the
          same height in both cards, so the videos and buttons start level.

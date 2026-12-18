@@ -15,6 +15,11 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="saywhatnow.css" />
+    <style>
+      .thanks-boxes { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: 0 auto 18px; }
+      .thanks-boxes img { height: 190px; width: auto; filter: drop-shadow(0 10px 14px rgba(0,0,0,.18)); }
+      .thanks-boxes img.flat { height: 140px; }
+    </style>
   </head>
   <body id="top" class="rules-page">
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -37,7 +42,7 @@
         </button>
         <div class="nav-links" id="navLinks">
           <a href="index.html#games">Games</a>
-          <a href="shop.html">Shop</a>
+          <a href="games.html">Shop</a>
           <a href="index.html#about">About</a>
           <a href="index.html#updates">Updates</a>
           <a href="index.html#faq">FAQ</a>
@@ -49,19 +54,24 @@
     <main id="main">
       <section class="thanks">
         <div class="thanks-inner">
+          <!-- The game bought comes from the Stripe redirect:
+               thanks.html?game=swn, ?game=insheepnia or ?game=bundle.
+               The script at the bottom of this page fills in the right
+               game. With no ?game= it shows the general message below. -->
+          <div class="thanks-boxes" id="thanksBoxes" hidden></div>
           <h1>Thank you!</h1>
-          <p class="thanks-lead">
+          <p class="thanks-lead" id="thanksLead">
             Your order is in. Stripe is emailing your receipt now, and we'll
-            pack up your copy of Say What Now?! and post it to the address you
-            gave at checkout within 5 working days, by Royal Mail Tracked 48.
+            pack up your order and post it to the address you gave at checkout
+            within 5 working days, by Royal Mail Tracked 48.
           </p>
 
-          <div class="thanks-grid">
-            <a class="thanks-card" href="say-what-now.html#how-to-play">
+          <div class="thanks-grid" id="thanksGrid">
+            <a class="thanks-card" href="games.html">
               <strong>Learn the rules</strong>
               <span>Everything you need to start playing.</span>
             </a>
-            <a class="thanks-card" href="say-what-now.html#house-rules">
+            <a class="thanks-card" href="games.html">
               <strong>Share a house rule</strong>
               <span>Tell us how your group plays.</span>
             </a>
@@ -117,6 +127,46 @@
       </div>
     </footer>
 
+    <script>
+      (function () {
+        var game = (new URLSearchParams(location.search).get("game") || "").toLowerCase();
+        var post = " and post it to the address you gave at checkout within 5 working days, by Royal Mail Tracked 48.";
+        var start = "Your order is in. Stripe is emailing your receipt now, and we'll pack up ";
+        var swnImg = '<img class="flat" src="assets/games/say-what-now-box-front.webp" alt="The Say What Now?! box" />';
+        var insImg = '<img src="assets/games/insheepnia-box.webp" alt="The InSheepnia box" />';
+        function card(href, title, text) {
+          return '<a class="thanks-card" href="' + href + '"><strong>' + title + "</strong><span>" + text + "</span></a>";
+        }
+        var join = card("index.html#join", "Join our email list", "News on new games and events.");
+        var orders = {
+          swn: {
+            lead: start + "your copy of Say What Now?!" + post,
+            boxes: swnImg,
+            cards: card("say-what-now.html#how-to-play", "Learn the rules", "Everything you need to start playing.") +
+                   card("say-what-now.html#house-rules", "Share a house rule", "Tell us how your group plays.") + join
+          },
+          insheepnia: {
+            lead: start + "your copy of InSheepnia" + post,
+            boxes: insImg,
+            cards: card("insheepnia.html#how-to-play", "Learn the rules", "Everything you need to start playing.") +
+                   card("insheepnia.html#house-rules", "Share a house rule", "Tell us how your group plays.") + join
+          },
+          bundle: {
+            lead: start + "Say What Now?! and InSheepnia together in one parcel" + post,
+            boxes: swnImg + insImg,
+            cards: card("say-what-now.html#how-to-play", "Say What Now?! rules", "The word game where pronunciation beats spelling.") +
+                   card("insheepnia.html#how-to-play", "InSheepnia rules", "Count your sheep. Steal theirs. Fall asleep first.") + join
+          }
+        };
+        var o = orders[game];
+        if (!o) return;
+        document.getElementById("thanksLead").textContent = o.lead;
+        document.getElementById("thanksGrid").innerHTML = o.cards;
+        var bx = document.getElementById("thanksBoxes");
+        bx.innerHTML = o.boxes;
+        bx.hidden = false;
+      })();
+    </script>
     <script src="script.js"></script>
   </body>
 </html>

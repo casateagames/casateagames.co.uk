@@ -18,7 +18,7 @@
     />
     <meta
       property="og:description"
-      content="Indie board games with heart. Say What Now?!, the word game where pronunciation beats spelling, is out now. InSheepnia, the counting-sheep card game, launches 19 December."
+      content="Indie board games with heart. Say What Now?!, the word game where pronunciation beats spelling, is out now. InSheepnia, the counting-sheep card game, is out now too."
     />
     <meta
       property="og:image"
@@ -87,21 +87,6 @@
       </div>
     </nav>
 
-    <!-- Christmas banner. Hides itself after the date in data-until (the day after the last order date).
-         Change the date and text each year. -->
-    <div class="xmas-banner" data-until="2026-12-12">
-      <p>
-        <span aria-hidden="true">🎄</span> Buying for Christmas? Order by
-        <strong>Friday 11 December</strong> for UK delivery in time.
-        <a href="shop.html">Shop Say What Now?!</a>
-      </p>
-    </div>
-    <script>
-      (function () {
-        var b = document.querySelector(".xmas-banner");
-        if (b && new Date() >= new Date(b.getAttribute("data-until") + "T00:00:00")) b.hidden = true;
-      })();
-    </script>
     <!-- Festival banner. Hides itself from the date in data-until (the day after the festival).
          STAND: when you know your stand number, add it after "12-5pm", e.g. &middot; Stand 14 -->
     <div class="fest-banner" data-until="2026-12-21">
@@ -131,15 +116,14 @@
               with personality, built for your next game night.
             </p>
             <div class="cta-buttons">
-              <a href="shop.html" class="btn btn-primary"
-                >Shop Say What Now?!</a
+              <a href="games.html" class="btn btn-primary"
+                >Shop Our Games</a
               >
-              <a href="#games" class="btn btn-secondary">See Our Games</a>
             </div>
             <div class="quick-stats">
               <div class="stat">
                 <span class="stat-number" data-target="5">5</span>
-                <span class="stat-text">Games Brewing</span>
+                <span class="stat-text">Games: 2 out, 3 brewing</span>
               </div>
               <div class="stat">
                 <span class="stat-number" data-target="2">2</span>
@@ -206,19 +190,19 @@
               />
             </div>
 
-            <!-- How-to-play video (click to play, never autoplays) -->
+            <!-- Example round video (portrait, click to play, never autoplays) -->
             <figure class="game-row-extra swn-video">
               <video
                 controls
                 playsinline
                 preload="none"
                 controlslist="nodownload"
-                poster="assets/say-what-now/say-what-now-how-to-play-poster.webp"
+                poster="assets/videos/swn-example-round-poster.webp"
                 aria-describedby="swnVideoNote"
               >
-                <source src="assets/say-what-now/say-what-now-how-to-play.mp4" type="video/mp4" />
+                <source src="assets/videos/swn-example-round.mp4" type="video/mp4" />
               </video>
-              <figcaption id="swnVideoNote">Watch how a round works (sound on).</figcaption>
+              <figcaption id="swnVideoNote">Watch Matt and Abby play a round.</figcaption>
             </figure>
 
             <!-- Try a round. home-games.js deals the cards; without JS the panel stays hidden. -->
@@ -258,19 +242,20 @@
           <!-- InSheepnia -->
           <article class="game-row sheep-row" aria-labelledby="sheep-title">
             <div class="game-row-text">
-              <span class="row-pill">Coming soon</span>
+              <a class="row-pill" href="shop-insheepnia.html">Available now</a>
               <h3 id="sheep-title">In<span>Sheep</span>nia</h3>
               <div class="game-meta">
                 <span class="meta-item">2-8 players</span>
                 <span class="meta-item">10-15 mins</span>
                 <span class="meta-item">Ages 8+</span>
+                <span class="meta-item">£18, UK delivery included</span>
               </div>
               <p class="game-desc">
                 It's 3am and you're wide awake. Count your sheep, steal theirs,
                 and hit your secret number exactly to fall asleep first.
               </p>
               <div class="game-row-buttons">
-                <a href="#join" class="btn btn-primary">Hear when it's out</a>
+                <a href="shop-insheepnia.html" class="btn btn-primary">Buy it now</a>
                 <a href="insheepnia.html" class="btn btn-secondary">How to play</a>
               </div>
             </div>
@@ -285,19 +270,19 @@
               />
             </div>
 
-            <!-- One-minute how-to-play video (click to play, never autoplays) -->
+            <!-- Example game video (portrait, click to play, never autoplays) -->
             <figure class="game-row-extra sheep-video">
               <video
                 controls
                 playsinline
                 preload="none"
                 controlslist="nodownload"
-                poster="assets/insheepnia/insheepnia-how-to-play-poster.webp"
+                poster="assets/videos/insheepnia-example-game-poster.webp"
                 aria-describedby="sheepVideoNote"
               >
-                <source src="assets/insheepnia/insheepnia-how-to-play.mp4" type="video/mp4" />
+                <source src="assets/videos/insheepnia-example-game.mp4" type="video/mp4" />
               </video>
-              <figcaption id="sheepVideoNote">See a whole game in one minute (sound on).</figcaption>
+              <figcaption id="sheepVideoNote">Watch a whole game, sneaky sheep and all.</figcaption>
             </figure>
 
             <!-- Pick a card and the sheep counter: side by side on desktop, stacked on phones -->
@@ -698,11 +683,11 @@
           <div class="faq-answer">
             <div class="faq-reply">
               <p>
-              Very soon! It launches at Manchester Board Game Festival on 19
-              and 20 December (12-5pm), where you can play it and pick up a
-              copy. It'll be in <a href="shop.html">our shop</a>
-              shortly after, so <a href="#join">join our mailing list</a> and
-              we'll tell you the moment it's ready.
+              Right now! <a href="shop-insheepnia.html">Buy it online for &pound;18</a>
+              with UK delivery included, or get it with Say What Now?! in
+              <a href="shop-bundle.html">a bundle for &pound;34</a>.
+              You can also play it and pick up a copy at the Geek Fayre at
+              Manchester Board Game Festival on 19 and 20 December (12-5pm).
             </p>
               <img class="faq-avatar" src="assets/team/matt-and-abby.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
             </div>

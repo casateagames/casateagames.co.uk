@@ -65,20 +65,6 @@
       </div>
     </nav>
 
-    <!-- Christmas banner. Hides itself after the date in data-until (the day after the last order date).
-         Change the date and text each year. -->
-    <div class="xmas-banner" data-until="2026-12-12">
-      <p>
-        <span aria-hidden="true">🎄</span> Buying for Christmas? Order by
-        <strong>Friday 11 December</strong> for UK delivery in time.
-      </p>
-    </div>
-    <script>
-      (function () {
-        var b = document.querySelector(".xmas-banner");
-        if (b && new Date() >= new Date(b.getAttribute("data-until") + "T00:00:00")) b.hidden = true;
-      })();
-    </script>
 
     <main id="main">
       <!-- Product: gallery on the left, buy box on the right -->
@@ -643,7 +629,7 @@
         </div>
       </section>
 
-      <!-- More from us (not buyable yet) -->
+      <!-- More from us -->
       <section class="more-games">
         <h2>More from Casa Tea Games</h2>
         <div class="games-grid games-grid-solo">
@@ -656,15 +642,16 @@
               decoding="async"
             />
             <div class="game-content">
-              <span class="game-status status-brewing">Coming soon</span>
+              <span class="game-status status-live">Out now</span>
               <h3 class="game-title">InSheepnia</h3>
               <p class="game-desc">
                 It's 3am and you're wide awake. Count your sheep, steal theirs,
                 and hit your secret number exactly to fall asleep first.
               </p>
               <div class="game-links">
+                <a href="shop-insheepnia.html" class="game-link">Buy it &middot; &pound;18 →</a>
+                <a href="shop-bundle.html" class="game-link">Get both games &middot; &pound;34 →</a>
                 <a href="insheepnia.html" class="game-link">How to play →</a>
-                <a href="index.html#join" class="game-link">Hear when it's out →</a>
               </div>
             </div>
           </div>

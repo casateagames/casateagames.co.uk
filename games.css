@@ -105,12 +105,12 @@
 .gcard-sheep .btn-primary { background: #ffd54a; color: #12224f; }
 .gcard-sheep .btn-secondary { border-color: #fff4d6; color: #fff4d6; background: transparent; }
 .gcard-sheep .gcard-more { color: #1ec8e0; }
-.gcard-video { margin: 0 0 1.1rem; }
+.gcard-video { margin: 0 auto 1.1rem; width: 100%; max-width: 300px; }
 .gcard-video video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
   border-radius: 16px;
   border: 2px solid #ffd54a;
   background: #1b2f6b;
